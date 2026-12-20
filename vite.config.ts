@@ -16,7 +16,7 @@ function cloudflareAssetsIgnorePlugin(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), cloudflareAssetsIgnorePlugin()],
+  base: "./", plugins: [react(), cloudflareAssetsIgnorePlugin()],
   // NOTE: The MP4 fallback loads vendored ffmpeg assets from public/vendor.
   // Keep dev headers simple so same-origin module worker imports behave like
   // production Workers Static Assets.
@@ -38,3 +38,4 @@ export default defineConfig({
     },
   },
 })
+

@@ -1,93 +1,231 @@
-import { RotateCcw, Shuffle } from 'lucide-react'
-import { fresh, type Layer } from './project'
-import { effects } from './gallery'
-import './inspector.css'
+import { RotateCcw, Shuffle } from "lucide-react";
+import { fresh, type Layer } from "./project";
+import { effects } from "./gallery";
+import "./inspector.css";
 
-type NumericKey = {[K in keyof Layer]-?:Layer[K] extends number ? K : never}[keyof Layer]
-const bands=['Todas las bandas','Subgraves · 20–60','Graves · 60–250','Medios bajos · 250–500','Medios · 500–2k','Medios altos · 2–4k','Agudos · 4–20k','Pulso']
-const palettes=[
- ['Órbita','#9747ff','#38eeff'],['Marea','#005dff','#47ffb1'],
- ['Solar','#ff4961','#ffc536'],['Fucsia','#6323ff','#ff33a4'],
- ['Hielo','#1989ff','#d9fcff']
-]
-function randomColor(){
- return '#'+Math.floor(Math.random()*16777216).toString(16).padStart(6,'0')
+type NumericKey = {
+  [K in keyof Layer]-?: Layer[K] extends number ? K : never;
+}[keyof Layer];
+const bands = [
+  "Todas las bandas",
+  "Subgraves · 20–60",
+  "Graves · 60–250",
+  "Medios bajos · 250–500",
+  "Medios · 500–2k",
+  "Medios altos · 2–4k",
+  "Agudos · 4–20k",
+  "Pulso",
+];
+const palettes = [
+  ["Órbita", "#9747ff", "#38eeff"],
+  ["Marea", "#005dff", "#47ffb1"],
+  ["Solar", "#ff4961", "#ffc536"],
+  ["Fucsia", "#6323ff", "#ff33a4"],
+  ["Hielo", "#1989ff", "#d9fcff"],
+];
+function randomColor() {
+  return (
+    "#" +
+    Math.floor(Math.random() * 16777216)
+      .toString(16)
+      .padStart(6, "0")
+  );
 }
-export default function Inspector({l,change}:{l:Layer,change:(patch:Partial<Layer>)=>void}){
- const fx=l.kind==='FX',milk=fx&&l.id==='milk',text=l.kind==='Texto'
- const scene=fx?effects.find(e=>e.id===l.id):undefined
- const defaults=fresh(l.id)
- const reset=()=>change({
-   ...defaults,name:l.name,kind:l.kind,hidden:l.hidden,locked:l.locked,
-   blend:l.blend,opacity:l.opacity,asset:l.asset,
-   color:scene?.color??defaults.color,color2:scene?.color2??defaults.color2,
- })
- function range(key:NumericKey,title:string,max=2,min=0){
-   const v=l[key],pct=(v-min)/(max-min)*100
-   return <label className="vrs-slider">
-     <span>{title}</span>
-     <input type="range" aria-label={title} min={min} max={max} step={.01} value={v}
-       style={{background:'linear-gradient(90deg,#8753ff,#aa86ff '+pct+'%,#383945 '+pct+'%)'}}
-       onChange={e=>change({[key]:e.target.valueAsNumber})}/>
-     <output>{key==='rotation'?Math.round(v*180/Math.PI)+'°':v.toFixed(2)}</output>
-   </label>
- }
- function swatch(key:'color'|'color2'|'background',title:string){
-   return <label><span>{title}</span><input aria-label={title} type="color" value={l[key]} onChange={e=>change({[key]:e.target.value})}/></label>
- }
- return <fieldset disabled={l.locked} className="vrs-inspector">
-   <div className="row">
-     <h3 className="grow">{scene?.name??(milk?'Orbit Loom':l.kind)}</h3>
-     <button title="Restablecer ajustes" aria-label="Restablecer ajustes" onClick={reset}><RotateCcw size={14}/></button>
-   </div>
-   {text&&<>
-     <input className="vrs-caption" aria-label="Texto" maxLength={180} value={l.name} onChange={e=>change({name:e.target.value})}/>
-     <label>Tipografía<select className="grow" value={l.font} onChange={e=>change({font:e.target.value as Layer['font']})}>
-       {['Arial','Georgia','monospace','Impact'].map(f=><option key={f}>{f}</option>)}
-     </select></label>
-     {range('outline','Contorno')}
-   </>}
-   {!milk&&<>
-     {fx&&range('speed','Velocidad',3)}
-     {range('intensity','Intensidad',3)}
-     {range('scale',text?'Tamaño':'Escala',fx?2:4,.05)}
-     {range('rotation','Rotación',3.14,-3.14)}
-     {fx&&range('complexity',scene?.category==='Partículas'?'Densidad':'Complejidad')}
-     {fx&&range('brightness','Brillo')}
-   </>}
-   <label>Banda<select className="grow" aria-label="Banda" value={l.band} onChange={e=>change({band:Number(e.target.value)})}>
-     {bands.map((band,i)=><option key={band} value={i-1}>{band}</option>)}
-   </select></label>
-   {!milk&&(text||fx)&&<section>
-     <div className="row">
-       <h3 className="grow">Color</h3>
-       <button title="Colores aleatorios" aria-label="Colores aleatorios" onClick={()=>change({color:randomColor(),color2:randomColor()})}><Shuffle size={14}/></button>
-     </div>
-     <div className="vrs-colors">
-       {swatch('color','Principal')}
-       {swatch('color2',text?'Contorno':'Secundario')}
-       {fx&&swatch('background','Fondo')}
-     </div>
-     <div className="row">
-      {palettes.map(([name,color,color2])=><button key={name} className="grow" title={name} aria-label={name}
-        style={{height:19,minHeight:0,background:'linear-gradient(110deg,'+color+','+color2+')'}}
-        onClick={()=>change({color,color2})}/>)}
-     </div>
-   </section>}
-   {!fx&&!text&&<div className="vrs-colors">{swatch('color','Color del halo')}</div>}
-   {!fx&&range('glow','Halo')}
-   <details open={!fx}><summary>Posición</summary>
-     {range('x','Horizontal',1)}
-     {range('y','Vertical',1)}
-   </details>
-   <details><summary>Postprocesamiento</summary>
-     {range('saturation','Saturación')}
-     {range('contrast','Contraste')}
-     {range('exposure','Exposición')}
-     {range('vignette','Viñeta',1)}
-     {range('grain','Grano',1)}
-     {fx&&!milk&&range('pixel','Pixelado',1)}
-     {fx&&range('shift','Desfase RGB',1)}
-   </details>
- </fieldset>
+export default function Inspector({
+  l,
+  change,
+}: {
+  l: Layer;
+  change: (patch: Partial<Layer>) => void;
+}) {
+  const fx = l.kind === "FX",
+    milk = fx && l.id === "milk",
+    text = l.kind === "Texto";
+  const scene = fx ? effects.find((e) => e.id === l.id) : undefined;
+  const defaults = fresh(l.id);
+  const reset = () =>
+    change({
+      ...defaults,
+      name: l.name,
+      kind: l.kind,
+      hidden: l.hidden,
+      locked: l.locked,
+      blend: l.blend,
+      opacity: l.opacity,
+      asset: l.asset,
+      color: scene?.color ?? defaults.color,
+      color2: scene?.color2 ?? defaults.color2,
+    });
+  function range(key: NumericKey, title: string, max = 2, min = 0) {
+    const v = l[key],
+      pct = ((v - min) / (max - min)) * 100;
+    return (
+      <label className="vrs-slider">
+        <span>{title}</span>
+        <input
+          type="range"
+          aria-label={title}
+          min={min}
+          max={max}
+          step={0.01}
+          value={v}
+          style={{
+            background:
+              "linear-gradient(90deg,#8753ff,#aa86ff " +
+              pct +
+              "%,#383945 " +
+              pct +
+              "%)",
+          }}
+          onChange={(e) => change({ [key]: e.target.valueAsNumber })}
+        />
+        <output>
+          {key === "rotation"
+            ? Math.round((v * 180) / Math.PI) + "°"
+            : v.toFixed(2)}
+        </output>
+      </label>
+    );
+  }
+  function swatch(key: "color" | "color2" | "background", title: string) {
+    return (
+      <label>
+        <span>{title}</span>
+        <input
+          aria-label={title}
+          type="color"
+          value={l[key]}
+          onChange={(e) => change({ [key]: e.target.value })}
+        />
+      </label>
+    );
+  }
+  return (
+    <fieldset disabled={l.locked} className="vrs-inspector">
+      <div className="row">
+        <h3 className="grow">
+          {scene?.name ?? (milk ? "Orbit Loom" : l.kind)}
+        </h3>
+        <button
+          title="Restablecer ajustes"
+          aria-label="Restablecer ajustes"
+          onClick={reset}
+        >
+          <RotateCcw size={14} />
+        </button>
+      </div>
+      {text && (
+        <>
+          <input
+            className="vrs-caption"
+            aria-label="Texto"
+            maxLength={180}
+            value={l.name}
+            onChange={(e) => change({ name: e.target.value })}
+          />
+          <label>
+            Tipografía
+            <select
+              className="grow"
+              value={l.font}
+              onChange={(e) =>
+                change({ font: e.target.value as Layer["font"] })
+              }
+            >
+              {["Arial", "Georgia", "monospace", "Impact"].map((f) => (
+                <option key={f}>{f}</option>
+              ))}
+            </select>
+          </label>
+          {range("outline", "Contorno")}
+        </>
+      )}
+      {!milk && (
+        <>
+          {fx && range("speed", "Velocidad", 3)}
+          {range("intensity", "Intensidad", 3)}
+          {range("scale", text ? "Tamaño" : "Escala", fx ? 2 : 4, 0.05)}
+          {range("rotation", "Rotación", 3.14, -3.14)}
+          {fx &&
+            range(
+              "complexity",
+              scene?.category === "Partículas" ? "Densidad" : "Complejidad",
+            )}
+          {fx && range("brightness", "Brillo")}
+        </>
+      )}
+      <label>
+        Banda
+        <select
+          className="grow"
+          aria-label="Banda"
+          value={l.band}
+          onChange={(e) => change({ band: Number(e.target.value) })}
+        >
+          {bands.map((band, i) => (
+            <option key={band} value={i - 1}>
+              {band}
+            </option>
+          ))}
+        </select>
+      </label>
+      {!milk && (text || fx) && (
+        <section>
+          <div className="row">
+            <h3 className="grow">Color</h3>
+            <button
+              title="Colores aleatorios"
+              aria-label="Colores aleatorios"
+              onClick={() =>
+                change({ color: randomColor(), color2: randomColor() })
+              }
+            >
+              <Shuffle size={14} />
+            </button>
+          </div>
+          <div className="vrs-colors">
+            {swatch("color", "Principal")}
+            {swatch("color2", text ? "Contorno" : "Secundario")}
+            {fx && swatch("background", "Fondo")}
+          </div>
+          <div className="row">
+            {palettes.map(([name, color, color2]) => (
+              <button
+                key={name}
+                className="grow"
+                title={name}
+                aria-label={name}
+                style={{
+                  height: 19,
+                  minHeight: 0,
+                  background:
+                    "linear-gradient(110deg," + color + "," + color2 + ")",
+                }}
+                onClick={() => change({ color, color2 })}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+      {!fx && !text && (
+        <div className="vrs-colors">{swatch("color", "Color del halo")}</div>
+      )}
+      {!fx && range("glow", "Halo")}
+      <details open={!fx}>
+        <summary>Posición</summary>
+        {range("x", "Horizontal", 1)}
+        {range("y", "Vertical", 1)}
+      </details>
+      <details>
+        <summary>Postprocesamiento</summary>
+        {range("saturation", "Saturación")}
+        {range("contrast", "Contraste")}
+        {range("exposure", "Exposición")}
+        {range("vignette", "Viñeta", 1)}
+        {range("grain", "Grano", 1)}
+        {fx && !milk && range("pixel", "Pixelado", 1)}
+        {fx && range("shift", "Desfase RGB", 1)}
+      </details>
+    </fieldset>
+  );
 }

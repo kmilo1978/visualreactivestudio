@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "postbuild": "node tests/copy-notices.cjs",
+    "test:ui": "node tests/studio.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -23,7 +25,6 @@
     "@types/three": "^0.184.1",
     "butterchurn": "^2.6.7",
     "dexie": "^4.4.7",
-    "dompurify": "^3.5.2",
     "fflate": "^0.8.4",
     "lucide-react": "^1.94.0",
     "mp4-muxer": "^5.2.2",
@@ -37,6 +38,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^24.12.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -45,11 +47,10 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
+    "prettier": "^3.10.3",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.57.0",
     "vite": "^8.0.1",
-    "vitest": "^4.1.11",
-    "prettier": "^3.10.3",
-    "@playwright/test": "^1.66.1"
+    "vitest": "^4.1.11"
   }
 }

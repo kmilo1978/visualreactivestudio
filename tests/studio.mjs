@@ -1,0 +1,119 @@
+import { chromium } from "playwright";
+import { createServer, preview } from "vite";
+import assert from "node:assert/strict";
+const dev = process.argv.includes("--dev");
+const server = dev
+  ? await createServer({ server: { host: "127.0.0.1", port: 5251 } })
+  : await preview({ preview: { host: "127.0.0.1", port: 5251 } });
+if (dev) await server.listen();
+const b = await chromium.launch({
+  channel: process.env.CHANNEL || "chrome",
+  args: ["--enable-unsafe-swiftshader"],
+});
+const p = await b.newPage({ viewport: { width: 1440, height: 920 } });
+const errors = [];
+p.on("response", (r) => {
+  if (r.status() >= 400) console.log(r.status(), r.url());
+});
+p.on("pageerror", (e) => {
+  errors.push(e.message);
+  console.log(e);
+});
+p.on("console", (m) => {
+  if (m.type() === "error") {
+    errors.push(m.text());
+    console.log(m.text());
+  }
+});
+p.setDefaultTimeout(45000);
+const click = (name) => p.getByRole("button", { name, exact: true }).click();
+try {
+  await p.goto(server.resolvedUrls.local[0]);
+  await p.locator(".primary:enabled").waitFor();
+  await p.waitForTimeout(1200);
+  await p.screenshot({ path: "studio-preview.png" });
+  console.log("loaded");
+  await click("Glass Torus");
+  await p.getByLabel("Velocidad").fill("1.5");
+  await click("Escena");
+  assert.equal(await p.locator(".mark").count(), 1);
+  await click("Capas");
+  const logo = p.waitForEvent("filechooser");
+  await click("Imagen, vídeo o modelo");
+  await (
+    await logo
+  ).setFiles({
+    name: "logo.svg",
+    mimeType: "image/svg+xml",
+    buffer: Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="30" fill="#ff8000"/></svg>',
+    ),
+  });
+  await p.getByRole("button", { name: "logo.svg" }).waitFor();
+  await click("Añadir texto");
+  await p.getByLabel("Texto", { exact: true }).fill("SPECTRUM");
+  await click("Guardar");
+  await p.getByText("Proyecto guardado en este navegador").waitFor();
+  await p.waitForTimeout(550);
+  await p.reload();
+  await p.locator(".primary:enabled").waitFor();
+  await click("Capas");
+  await click("SPECTRUM");
+  await click("Modo VJ");
+  await p.keyboard.press("Escape");
+  await click("Pantalla completa");
+  await p.waitForFunction(() => !!document.fullscreenElement);
+  await p.evaluate(() => document.exitFullscreen());
+  console.log("layers + reload + VJ OK");
+  await p.getByLabel("Fin", { exact: true }).fill("0.25");
+  await click("Exportar");
+  const download = p.waitForEvent("download");
+  await click("Generar WEBM");
+  const file = await download;
+  assert.equal(await file.failure(), null);
+  console.log(file.suggestedFilename());
+  await click("Cerrar");
+  await click("Proyectos");
+  for (const name of ["Preset JSON", "Proyecto ZIP"]) {
+    console.log(name);
+    const [item] = await Promise.all([p.waitForEvent("download"), click(name)]);
+    console.log(item.suggestedFilename());
+    const chooser = p.waitForEvent("filechooser");
+    await click("Importar");
+    const fs = await import("node:fs/promises");
+    await (
+      await chooser
+    ).setFiles({
+      name: item.suggestedFilename(),
+      mimeType: "application/octet-stream",
+      buffer: await fs.readFile(await item.path()),
+    });
+    await p.locator(".shade").waitFor({ state: "hidden" });
+    await click("Proyectos");
+  }
+  await click("Cerrar");
+  await click("Reproducir / pausa");
+  await p.waitForTimeout(700);
+  await click("Detener");
+  const audio = p.waitForEvent("filechooser");
+  await click("Importar audio");
+  await (await audio).setFiles("Night Relay.wav");
+  await p.waitForFunction(() => !document.querySelector(".toast"));
+  await p.setViewportSize({ width: 390, height: 854 });
+  await p.waitForTimeout(200);
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth),
+    390,
+  );
+  await p.setViewportSize({ width: 1280, height: 800 });
+  await p.goto(server.resolvedUrls.local[0] + "?classic");
+  await p.getByText("Drop audio file").first().waitFor();
+  assert.deepEqual(errors, []);
+  console.log("OK");
+} catch (e) {
+  console.log((await p.innerText("body")).slice(-500));
+  throw e;
+} finally {
+  await b.close();
+  await server.close();
+}
