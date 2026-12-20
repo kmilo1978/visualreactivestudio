@@ -218,7 +218,7 @@ async function configureEncoders(
   audioEncoder.configure(audioSupport.config ?? audioConfig);
 }
 
-function createVideoConfigCandidates(
+export function createVideoConfigCandidates(
   baseConfig: Omit<VideoEncoderConfig, 'codec'>,
   width: number,
   height: number,
@@ -278,7 +278,7 @@ function getExpectedAudioChunks(audioBuffer: AudioBuffer) {
   return Math.max(inputChunks, aacFrames) + AUDIO_CHUNK_HEADROOM;
 }
 
-async function getSupportedVideoConfig(configs: VideoEncoderConfig[]) {
+export async function getSupportedVideoConfig(configs: VideoEncoderConfig[]) {
   for (const config of configs) {
     const support = await VideoEncoder.isConfigSupported(config);
     if (support.supported) {
@@ -332,7 +332,7 @@ async function encodeAudio(
   }
 }
 
-async function waitForVideoQueue(
+export async function waitForVideoQueue(
   encoder: VideoEncoder,
   targetSize: number,
   throwEncoderError: () => void,
@@ -378,14 +378,14 @@ function waitForEncoderDequeue(encoder: VideoEncoder, signal?: AbortSignal): Pro
   });
 }
 
-function yieldToBrowser(): Promise<void> {
+export function yieldToBrowser(): Promise<void> {
   const scheduler = (globalThis as {
     scheduler?: { yield?: () => Promise<void> };
   }).scheduler;
   return scheduler?.yield?.() ?? new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-function closeEncoder(encoder: VideoEncoder | AudioEncoder) {
+export function closeEncoder(encoder: VideoEncoder | AudioEncoder) {
   if (encoder.state !== 'closed') {
     encoder.close();
   }
@@ -395,7 +395,7 @@ function toError(err: unknown) {
   return err instanceof Error ? err : new Error(String(err));
 }
 
-function withTimeout<T>(promise: Promise<T>, timeoutMs: number, message: string): Promise<T> {
+export function withTimeout<T>(promise: Promise<T>, timeoutMs: number, message: string): Promise<T> {
   let timeoutId = 0;
   const timeout = new Promise<never>((_, reject) => {
     timeoutId = window.setTimeout(() => reject(new Error(message)), timeoutMs);
@@ -412,3 +412,4 @@ function throwIfAborted(signal?: AbortSignal) {
     throw new DOMException('Export was canceled', 'AbortError');
   }
 }
+
