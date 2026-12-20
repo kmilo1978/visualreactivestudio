@@ -16,3 +16,7 @@
 - Hay controles de posición, rotación, escala, brillo, color, banda y filtros según el tipo de capa. Quedan pendientes cámara 3D general, profundidad de campo, desenfoque de movimiento, controles avanzados de materiales y partículas derivadas de la silueta de un logo.
 - El límite de capas es fijo y la resolución se adapta. El análisis se realiza por bloques en el hilo principal. No hay gestión automática de recursos huérfanos de IndexedDB. El almacenamiento depende del espacio disponible. Mantener copias ZIP.
 - Falta generalizar el registro de motores para plugins autónomos. Las simulaciones son aproximaciones visuales acotadas. La vista adaptable prioriza escritorio. El proyecto no se ha desplegado en un alojamiento público.
+
+## Ampliación a 54 efectos
+
+Añadidas cuatro escenas GLSL originales en la categoría Inmersivas, cuatro presets JSON validados, tres ganancias musicales independientes por capa FX y arrastre de audio al lienzo. La prueba de galería comprobó 54 imágenes distintas y respuesta de cada una a cambios en los datos de audio. El nuevo build pasó las 14 pruebas unitarias y el recorrido Playwright en producción, incluida la selección de Prism Cathedral, ajuste de graves y carga WAV tanto por selector como mediante drop. Se comprobó Opal Bloom en la ventana local. La carga de una nueva pista reinicia la secuencia.

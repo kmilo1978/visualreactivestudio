@@ -29,6 +29,7 @@ const categories = [
   "Partículas",
   "Materiales",
   "Psicodélicos",
+  "Inmersivas",
 ];
 const names = [
   "Torus Knot|Glass Torus|Hilbert Curve|Fibonacci Sphere|Sacred Geometry|Morphing Icosahedron|Möbius Strip|Lissajous 3D|Superformula|Parametric Spiral",
@@ -36,6 +37,7 @@ const names = [
   "Galaxy|Particle Explosion|Cosmic Dust|Particle Vortex|Audio Reactive Rain|Particle Sphere|Starfield|Fireflies|Lorenz Attractor|Particle Waves",
   "Liquid Metal|Iridescent Glass|Lava Flow|Plasma|Neon Tubes|Holographic Surface|Aurora Borealis|Energy Field|Reaction Diffusion|Fluid Simulation",
   "Infinite Tunnel|Kaleidoscope|Mirror Dimension|Psychedelic Spiral|Hypnotic Waves|Chromatic Distortion|Glitch|Feedback Loop|Rainbow Portal|Cosmic Dimension",
+  "Prism Cathedral|Opal Bloom|Orbital Foundry|Crystal Circuit",
 ];
 const notes = [
   "Nudo de filamentos de luz|Anillo de reflejos especulares|Trayectoria cúbica continua|Puntos sobre una esfera áurea|Roseta de doce arcos|Poliedro elástico|Cinta de una cara|Órbita armónica|Superficie floral|Hélice de radio creciente",
@@ -43,6 +45,7 @@ const notes = [
   "Brazos de polvo espiral|Pulsos radiales|Nube turbulenta|Remolino ascendente|Cascada de gotas|Membrana de estrellas|Viaje interestelar|Destellos flotantes|Dinámica caótica de tres variables|Oleaje de puntos",
   "Reflejos sobre líquido|Burbuja de interferencias|Gotas incandescentes|Ondas superpuestas|Cables luminosos|Barrido de líneas|Cortinas de luz|Órbitas vibrantes|Difusión de Gray–Scott|Advección de tinta",
   "Rejilla en fuga|Mosaico plegado|Reflejos en cuadrantes|Espiral logarítmica|Anillos de fase|Desfase de canales|Saltos de barrido|Ecos de imagen rotados|Halo de espectro continuo|Inversiones estelares",
+  "Vuelo entre arcos de filigrana|Pétalos de película iridiscente|Anillos de metal por raymarching|Circuito prismático recursivo",
 ];
 const meshes = (i: number) => i < 10;
 const dots = (i: number) => i >= 20 && i < 30;
@@ -74,7 +77,7 @@ export const effects = names.flatMap((row, g) =>
             ? "Fractal"
             : "GLSL",
       license: "Original",
-      cost: iterative(i) || (i >= 10 && i <= 15) ? "high" : "medium",
+      cost: i >= 50 || iterative(i) || (i >= 10 && i <= 15) ? "high" : "medium",
     };
   }),
 );

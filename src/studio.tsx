@@ -465,16 +465,19 @@ function Studio() {
     s.release,
     s.threshold,
   ]);
+  function importSong(f: File) {
+    if (!ready) return;
+    return task(async () => {
+      await s.load(f);
+      const track = crypto.randomUUID();
+      await assets.put(f, track);
+      history.length = future.length = 0;
+      set({ ...p, track, marks: [] });
+      s.play();
+    });
+  }
   function audio() {
-    pick("audio/*,.flac,.aac,.ogg", (f) =>
-      task(async () => {
-        await s.load(f);
-        const track = crypto.randomUUID();
-        await assets.put(f, track);
-        history.length = future.length = 0;
-        set({ ...p, track, marks: [] });
-      }),
-    );
+    pick("audio/*,.mp3,.flac,.aac,.ogg,.wav,.m4a", importSong);
   }
   function media() {
     pick(".png,.jpg,.jpeg,.webp,.svg,.mp4,.webm,.glb,.gltf", (f) =>
@@ -516,7 +519,7 @@ function Studio() {
       ].sort((a, b) => a.t - b.t),
     });
   }
-  const visible = effects.filter(
+  const visible = [...effects.slice(50), ...effects.slice(0, 50)].filter(
     (e) =>
       (cat === "Todos" ||
         cat === e.category ||
@@ -635,6 +638,16 @@ function Studio() {
             </option>
           ))}
         </select>
+        <button
+          className={"spotlight " + (cat === "Inmersivas" ? "active" : "")}
+          onClick={() => {
+            C(cat === "Inmersivas" ? "Todos" : "Inmersivas");
+            Q("");
+          }}
+        >
+          <AudioLines />
+          Inmersivas <b>4 nuevas</b>
+        </button>
         <div className="cards">
           {visible.map((e) => (
             <article
@@ -691,10 +704,27 @@ function Studio() {
             ))}
           </select>
         </div>
-        <div className="screen">
+        <div
+          className="screen"
+          onDragOver={(e) => {
+            e.preventDefault();
+            e.currentTarget.classList.add("drop");
+          }}
+          onDragLeave={(e) => e.currentTarget.classList.remove("drop")}
+          onDrop={(e) => {
+            e.preventDefault();
+            e.currentTarget.classList.remove("drop");
+            const f = e.dataTransfer.files[0];
+            if (f) void importSong(f);
+          }}
+        >
           <canvas ref={canvas} onDoubleClick={full} />
         </div>
         <div className="row tools">
+          <button className="song" onClick={audio} disabled={!ready}>
+            <Music2 />
+            Subir música
+          </button>
           <button onClick={toggle} className={p.auto ? "active" : ""}>
             <Shuffle />
             Auto

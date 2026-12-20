@@ -33,6 +33,8 @@ try {
   await p.waitForTimeout(1200);
   await p.screenshot({ path: "studio-preview.png" });
   console.log("loaded");
+  await click("Prism Cathedral");
+  await p.getByLabel("Graves", { exact: true }).fill("1.6");
   await click("Glass Torus");
   await p.getByLabel("Velocidad").fill("1.5");
   await click("Escena");
@@ -96,9 +98,54 @@ try {
   await p.waitForTimeout(700);
   await click("Detener");
   const audio = p.waitForEvent("filechooser");
-  await click("Importar audio");
+  await click("Subir música");
   await (await audio).setFiles("Night Relay.wav");
   await p.waitForFunction(() => !document.querySelector(".toast"));
+  await click("Detener");
+  await p.evaluate(async () => {
+    const dt = new DataTransfer();
+    const wav = new Uint8Array(44144),
+      view = new DataView(wav.buffer);
+    for (const [offset, label] of [
+      [0, "RIFF"],
+      [8, "WAVEfmt "],
+      [36, "data"],
+    ])
+      wav.set(new TextEncoder().encode(label), offset);
+    for (const [offset, n] of [
+      [4, 44136],
+      [16, 16],
+      [24, 22050],
+      [28, 44100],
+      [40, 44100],
+    ])
+      view.setUint32(offset, n, true);
+    for (const [offset, n] of [
+      [20, 1],
+      [22, 1],
+      [32, 2],
+      [34, 16],
+    ])
+      view.setUint16(offset, n, true);
+    for (let j = 0; j < 22050; j++)
+      view.setInt16(
+        44 + j * 2,
+        16000 * Math.sin((2 * Math.PI * 220 * j) / 22050),
+        true,
+      );
+    dt.items.add(new File([wav], "Drop Test.wav", { type: "audio/wav" }));
+    document
+      .querySelector(".screen")
+      .dispatchEvent(
+        new DragEvent("drop", {
+          bubbles: true,
+          cancelable: true,
+          dataTransfer: dt,
+        }),
+      );
+  });
+  await p.getByText("Drop Test.wav").waitFor();
+  console.log("WAV selector + drop OK");
   await p.setViewportSize({ width: 390, height: 854 });
   await p.waitForTimeout(200);
   assert.equal(

@@ -57,7 +57,7 @@ export default function Inspector({
       color2: scene?.color2 ?? defaults.color2,
     });
   function range(key: NumericKey, title: string, max = 2, min = 0) {
-    const v = l[key],
+    const v = l[key] ?? 1,
       pct = ((v - min) / (max - min)) * 100;
     return (
       <label className="vrs-slider">
@@ -152,6 +152,14 @@ export default function Inspector({
               scene?.category === "Partículas" ? "Densidad" : "Complejidad",
             )}
           {fx && range("brightness", "Brillo")}
+          {fx && (
+            <details open={scene?.category === "Inmersivas"}>
+              <summary>Reacción a la música</summary>
+              {range("bassGain", "Graves", 3)}
+              {range("midGain", "Medios", 3)}
+              {range("trebleGain", "Agudos", 3)}
+            </details>
+          )}
         </>
       )}
       <label>

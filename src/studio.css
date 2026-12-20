@@ -584,3 +584,44 @@ summary {
     grid-template-columns: 60px 1fr 32px;
   }
 }
+.spotlight,
+.song {
+  color: #ddd0ff;
+  background: #251e39;
+  border: 1px solid #533c7d;
+}
+.spotlight {
+  margin-top: 10px;
+  justify-content: flex-start;
+}
+.spotlight b {
+  margin-left: auto;
+  font-size: 10px;
+  color: #c5a6ff;
+}
+.screen.drop {
+  outline: 2px dashed #ab8afc;
+  outline-offset: -4px;
+  position: relative;
+}
+.screen.drop:after {
+  content: "Suelta tu canción aquí";
+  position: absolute;
+  background: #291c47;
+  color: white;
+  padding: 20px 32px;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.screen canvas {
+  pointer-events: auto;
+}
+@media (max-width: 600px) {
+  .spotlight b,
+  .spotlight svg {
+    display: none;
+  }
+  .tools {
+    gap: 2px;
+  }
+}

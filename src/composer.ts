@@ -103,10 +103,18 @@ export class Composer {
     const { width: w, height: h } = c.canvas;
     const amp =
       l.band === 6 ? a.beat : l.band < 0 ? a.volume : a.bands[l.band] || 0;
-    const f =
+    const source =
       l.band < 0
         ? a
         : { low: amp, mid: amp, high: amp, beat: amp, volume: amp };
+    const f = {
+      ...source,
+      low: source.low * l.bassGain,
+      beat: source.beat * l.bassGain,
+      mid: source.mid * l.midGain,
+      high: source.high * l.trebleGain,
+      volume: source.volume * l.trebleGain,
+    };
     c.save();
     c.globalAlpha = l.opacity;
     c.globalCompositeOperation = l.blend;

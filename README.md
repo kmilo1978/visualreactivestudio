@@ -51,3 +51,9 @@ node tests/gallery.mjs
 La última prueba regenera las miniaturas. Vuelve a compilar para incluir cambios en dist. Para reconstruir los avisos ejecuta node tests/notices.cjs y revisa manualmente los paquetes sin fichero de licencia incluido.
 
 Consulta [arquitectura](ARCHITECTURE.md), [avance, pruebas y límites](PROGRESS.md), [auditoría](LICENSE_AUDIT.md), [referencias](references.md) y [avisos](THIRD_PARTY_NOTICES.md).
+
+## Escenas inmersivas
+
+El filtro Inmersivas reúne Prism Cathedral, Opal Bloom, Orbital Foundry y Crystal Circuit. Son cuatro shaders originales. Usa Subir música debajo del lienzo o arrastra un archivo de audio al centro. Se analiza localmente, se inicia la reproducción y se eliminan las marcas de la pista anterior. Guarda una copia del proyecto antes de cambiar la canción si quieres conservar su secuencia.
+
+En Ajustes abre Reacción a la música. Con Todas las bandas, Graves modula la expansión, Medios afecta la fase del movimiento y Agudos controla los destellos. Cada control admite un multiplicador entre 0 y 3. Los cuatro archivos de presets/ se cargan con Proyectos → Importar. Para conservar tu música entre sesiones usa el mismo origen local y exporta también el ZIP.

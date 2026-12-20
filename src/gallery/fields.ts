@@ -1,3 +1,4 @@
+import { immersive } from "./immersive";
 const fractals = [
   `vec3 z=p;float dr=1.;float r=0.;
  for(int i=0;i<7;i++){
@@ -115,6 +116,7 @@ const plane = [
  return col;`,
 ];
 export function field(n: number) {
+  if (n >= 50) return immersive(n - 50);
   const i = n < 20 ? n - 10 : n - 20;
   return `
  vec3 palette(float f){return mix(c1,c2,.5+.5*cos(6.283*f+.41*t));}

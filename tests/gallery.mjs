@@ -2,6 +2,7 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { mkdir, writeFile } from "node:fs/promises";
 const server = await createServer({
+  cacheDir: "node_modules/.vite-gallery",
   server: { port: 5289, host: "127.0.0.1", open: false },
 });
 let browser;
@@ -76,11 +77,11 @@ try {
     gallery.dispose();
     return imgs;
   });
-  if (errors.length || new Set(images.map(([, img]) => img)).size !== 50)
+  if (errors.length || new Set(images.map(([, img]) => img)).size !== 54)
     throw Error("Gallery verification failed");
   await mkdir("public/thumbs", { recursive: true });
   if (process.env.CONTACT) {
-    await page.setViewportSize({ width: 900, height: 1080 });
+    await page.setViewportSize({ width: 900, height: 1188 });
     await page.setContent(
       '<body style="margin:0;font-size:0">' +
         images.map(([, img]) => '<img width="180" src="' + img + '">').join(""),
@@ -92,7 +93,7 @@ try {
       "public/thumbs/" + id + ".webp",
       Buffer.from(data.split(",")[1], "base64"),
     );
-  console.log("50 distinct scenes rendered with two audio frames each");
+  console.log("54 distinct scenes rendered with two audio frames each");
 } finally {
   await browser?.close();
   await server.close();
