@@ -1,0 +1,18 @@
+fieldset.vrs-inspector { margin:0; padding:0; border:0; width:100%; min-inline-size:0; color:#c8c8d7 }
+.vrs-inspector:disabled { opacity:.55 }
+.vrs-inspector h3 { margin:0; font-size:13px; line-height:1.35; color:#f4f3ff }
+.vrs-inspector .row button { min-width:0; padding:5px }
+.vrs-inspector select { min-width:0; width:100px }
+.vrs-inspector .vrs-caption { width:100%; box-sizing:border-box; margin-top:10px }
+.vrs-inspector label.vrs-slider { display:grid; grid-template-columns:76px minmax(0,1fr) 39px; column-gap:9px; margin:12px 0; font-size:12px }
+.vrs-slider output { border:1px solid #ffffff10; border-radius:5px; background:#ffffff08; color:#e1dff5; font:11px/20px ui-monospace,monospace; text-align:center }
+.vrs-slider input[type=range] { appearance:none; width:100%; min-width:0; height:4px; min-height:0; padding:0; margin:0; border:0; border-radius:4px; cursor:pointer }
+.vrs-slider input[type=range]::-webkit-slider-thumb { appearance:none; height:11px; width:11px; border-radius:50%; background:#dcd0ff; box-shadow:0 0 0 2px #9d75ff44 }
+.vrs-slider input[type=range]::-moz-range-thumb { height:11px; width:11px; border:0; border-radius:50%; background:#dcd0ff }
+.vrs-slider input[type=range]:hover::-webkit-slider-thumb { box-shadow:0 0 0 5px #976fff33 }
+.vrs-inspector section { padding:14px 0 4px; margin:16px 0; border-top:1px solid #ffffff14 }
+.vrs-colors { display:flex; gap:10px; margin-bottom:3px }
+.vrs-inspector .vrs-colors label { flex:1; flex-direction:column; align-items:flex-start; color:#aaaaba; font-size:11px }
+.vrs-colors input[type=color] { width:100%; min-width:0; height:26px; padding:0; border-radius:5px; border:1px solid #ffffff25; overflow:hidden; cursor:pointer }
+.vrs-colors input::-webkit-color-swatch-wrapper { padding:0 }
+.vrs-colors input::-webkit-color-swatch { border:0 }
