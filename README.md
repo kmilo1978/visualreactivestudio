@@ -1,0 +1,53 @@
+# Visual Reactive Studio
+
+Editor audiovisual para navegador con render local. En Windows, con las dependencias y el build incluidos en la carpeta de trabajo, abre **Iniciar.cmd**. Mantén su consola abierta durante la sesión. Usa Chrome de escritorio con WebGL2 y aceleración gráfica. Al iniciar verás un nudo luminoso y la pista original **Night Relay** lista para reproducir.
+
+![Editor](studio-preview.png)
+
+## Instalación reproducible
+
+Probado con Node 24.14.0 y npm 11.9.0. En PowerShell abre una terminal en esta carpeta y ejecuta los comandos por separado. Si la política de PowerShell bloquea npm, usa npm.cmd.
+
+```sh
+npm ci
+npm run dev
+```
+
+Abre la dirección localhost indicada por Vite. Para validar y servir producción, detén desarrollo con Ctrl+C y ejecuta
+
+```sh
+npm test
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173
+```
+
+El servidor de previsualización solo sirve ficheros. Con el puerto anterior entra en [el estudio](http://127.0.0.1:4173/) o [el editor clásico](http://127.0.0.1:4173/?classic). Cada origen, incluido el puerto, mantiene su propia biblioteca IndexedDB. Usa un ZIP para cambiar de origen o de equipo.
+
+## Sesión rápida
+
+1. Pulsa espacio o el botón de reproducción. El nombre de la pista abre el selector de archivos. En Audio puedes volver a la demo, activar el micrófono o compartir una pestaña con sonido. Detener libera la captura. La compatibilidad con AAC, FLAC y el sonido del sistema depende del navegador.
+2. Busca un efecto, elígelo y ajusta sus controles. El corazón guarda un favorito. Prueba la banda de graves en la geometría, añade una capa de efecto en Capas, selecciona Galaxy, elige agudos y ajusta opacidad y mezcla. Arrastra los bordes interiores para cambiar el ancho de los paneles.
+3. En Capas, T añade texto y el icono de imagen importa logotipos, vídeo o un modelo. SVG se limita a formas estáticas. Usa glTF 2.0 con recursos integrados. Las capas superiores se pintan al final. Para mover o editar una capa selecciónala primero.
+4. Haz clic en la onda para buscar. Ajusta los segundos De y a para bucle y exportación. El botón de repetición activa el bucle. La bandera añade una marca. El rombo fija la intensidad que se interpolará. Para una secuencia, registra la escena inicial a tiempo cero, avanza, selecciona otro efecto y pulsa Escena. Las marcas gobiernan la primera capa FX y tienen prioridad sobre la selección manual. Revisa y elimina puntos en Secuencia. Auto cambia de escena cada ocho tiempos según el BPM estimado y la energía de la pista. Si falta tempo utiliza 120 BPM como referencia interna.
+5. El disquete guarda por nombre y reemplaza una versión anterior del mismo nombre. La carpeta abre proyectos, duplicación, cambio de nombre y eliminación. El borrador se guarda automáticamente. JSON conserva los ajustes visuales y referencias locales, y usa la pista abierta al importarlo. ZIP incluye el manifiesto v1 y recursos, con límite conjunto de 300 MB. La demo se regenera localmente. Antes de borrar datos del navegador exporta un ZIP.
+6. Elige relación de aspecto sobre el lienzo o dimensiones libres en Configuración. La cámara guarda el PNG de vista previa. Exportar permite elegir fragmento, tamaño, tasa de bits, audio y FPS. Los botones de formato aparecen tras consultar WebCodecs. El perfil de vista previa no determina la resolución exportada. Prueba primero unos segundos. La codificación usa memoria local y puede fallar por límites del dispositivo aun si el navegador declara soporte.
+
+## Directo
+
+V alterna la vista limpia, Esc sale de ella, F activa pantalla completa y espacio reproduce o pausa. 1 a 9 seleccionan las primeras geometrías, R elige al azar, + y − ajustan intensidad, [ y ] sensibilidad. En VJ manual se ignoran las marcas programadas. La ventana del monitor duplica el lienzo para capturarla en OBS. Configura el audio de OBS por separado. Mantén visible la pestaña fuente para evitar la suspensión del navegador.
+
+## Despliegue y pruebas
+
+Publica únicamente el contenido de dist en un alojamiento estático HTTPS, conservando assets, thumbs y avisos. No abras el HTML con file://. No se requiere backend. No se ha publicado nada. El editor clásico es independiente y su alternativa FFmpeg puede solicitar el runtime de jsDelivr cuando faltan los binarios locales. El editor principal funciona sin esa descarga.
+
+Las pruebas de navegador requieren Google Chrome instalado. Las de vídeo también requieren ffprobe en PATH. Ejecuta por separado después del build.
+
+```sh
+npm run test:ui
+node tests/movie.mjs
+node tests/gallery.mjs
+```
+
+La última prueba regenera las miniaturas. Vuelve a compilar para incluir cambios en dist. Para reconstruir los avisos ejecuta node tests/notices.cjs y revisa manualmente los paquetes sin fichero de licencia incluido.
+
+Consulta [arquitectura](ARCHITECTURE.md), [avance, pruebas y límites](PROGRESS.md), [auditoría](LICENSE_AUDIT.md), [referencias](references.md) y [avisos](THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,18 @@
+# Estado de la primera versión
+
+## Comprobado
+
+- Phase Viz a9a135f se instaló y abrió sin modificar en Chrome. Las diez pruebas originales pasaron. Se conservan sus fuentes y licencia, sin binarios FFmpeg ni material promocional original.
+- El build TypeScript y Vite de producción terminó. Vitest pasó 14 pruebas en seis ficheros. Se verificaron las seis bandas con tonos sintéticos, silencio, envolvente, BPM de Night Relay, validación básica y proporciones. npm audit fix informó de cero vulnerabilidades conocidas tras las actualizaciones compatibles.
+- Playwright con Chrome y SwiftShader renderizó 50 escenas distintas con dos señales cada una y generó las miniaturas. Butterchurn se comprobó por separado, incluido cambio de tamaño y liberación. Se ajustó después el encuadre inicial del nudo.
+- El recorrido de producción probó selección, velocidad, escena, SVG, texto, guardar y recargar, VJ, pantalla completa, descarga WebM, JSON y ZIP de ida y vuelta, carga WAV, ancho a 390 px y apertura del editor clásico. En el último recorrido no hubo errores de consola. También se verificó reproducción en el navegador integrado.
+- Chrome y ffprobe comprobaron clips de un segundo a 640 × 360, 30 FPS, 30 fotogramas. VP9 y Opus dieron 1,000 s, H.264 y AAC 1,002667 s. Las dos pistas empiezan en 0. Sin audio, WebM informa 0,966 s y MP4 1,000 s. Se probaron cancelación, SVG, modelo integrado, rechazo de referencias externas y lectura de vídeos.
+
+## Límites y trabajo pendiente
+
+- No se certifican 4K, 60 FPS sostenidos, sincronía en pistas largas, todos los dispositivos móviles, Firefox, Safari, OBS, micrófono ni audio de sistema. La detección de códecs comprueba configuraciones y el proceso informa errores. No hay recuperación automática con otro códec en el estudio. No se ha medido la precisión del seek de vídeos importados en todas las combinaciones.
+- El modo clásico mantiene su propia interfaz, proyectos y exportación. La integración de Butterchurn consiste en un preset original en directo. No se exporta ni se importan ecuaciones. Hydra se excluyó por licencia y arquitectura. MIDI se evaluó, sin implementación.
+- La automatización se limita a escenas e intensidad de la primera capa FX. Las transiciones son temporales y el cambio manual VJ es directo. No hay morph entre motores, edición multipista de audio, mapeo MIDI ni keyframes universales.
+- Hay controles de posición, rotación, escala, brillo, color, banda y filtros según el tipo de capa. Quedan pendientes cámara 3D general, profundidad de campo, desenfoque de movimiento, controles avanzados de materiales y partículas derivadas de la silueta de un logo.
+- El límite de capas es fijo y la resolución se adapta. El análisis se realiza por bloques en el hilo principal. No hay gestión automática de recursos huérfanos de IndexedDB. El almacenamiento depende del espacio disponible. Mantener copias ZIP.
+- Falta generalizar el registro de motores para plugins autónomos. Las simulaciones son aproximaciones visuales acotadas. La vista adaptable prioriza escritorio. El proyecto no se ha desplegado en un alojamiento público.
