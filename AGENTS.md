@@ -1,0 +1,1 @@
+Mantener el procesamiento local. El estudio arranca en src/studio.tsx y ?classic carga el editor original. No incorporar presets ejecutables ni recursos sin procedencia. Antes de entregar ejecutar npm test, npm run build y las pruebas de navegador de tests. Mantener el contrato Gallery, no recalcular el audio por capa. Documentar nuevas licencias y limitaciones.
