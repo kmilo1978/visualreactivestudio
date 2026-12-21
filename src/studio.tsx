@@ -102,6 +102,14 @@ function pick(accept: string, run: (f: File) => void) {
   };
   input.click();
 }
+function pickMany(accept: string, run: (files: File[]) => void) {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = accept;
+  input.multiple = true;
+  input.onchange = () => { if (input.files?.length) run(Array.from(input.files)); };
+  input.click();
+}
 const history: Project[] = [],
   future: Project[] = [];
 let savedAt = 0,
@@ -113,6 +121,7 @@ function Studio() {
     [q, Q] = useState(""),
     [cat, C] = useState("Todos"),
     [fav, F] = useState<string[]>([]),
+    [queue, setQueue] = useState<File[]>([]),
     [modal, D] = useState(""),
     [msg, M] = useState(""),
     [ready, R] = useState(false),
@@ -131,7 +140,9 @@ function Studio() {
     clock = useRef<HTMLSpanElement>(null),
     stats = useRef<HTMLSpanElement>(null),
     info = useRef<HTMLSpanElement>(null),
-    manualPreview = useRef(false);
+    manualPreview = useRef(false),
+    wasPlaying = useRef(false),
+    queueLoading = useRef(false);
   useEffect(() => {
     const onPrompt = (e: Event) => { e.preventDefault(); setInstallPrompt(e as BeforeInstallPromptEvent); };
     window.addEventListener("beforeinstallprompt", onPrompt);
@@ -442,6 +453,13 @@ function Studio() {
         was = s.playing;
         refresh();
       }
+      if (wasPlaying.current && !s.playing && queue.length && !queueLoading.current) {
+        const [next, ...rest] = queue;
+        queueLoading.current = true;
+        setQueue(rest);
+        void s.load(next).then(() => { s.play(); }).catch(error).finally(() => { queueLoading.current = false; });
+      }
+      wasPlaying.current = s.playing;
       if (
         t !== prior ||
         s.isLive ||
@@ -531,6 +549,7 @@ function Studio() {
     s.attack,
     s.release,
     s.threshold,
+    queue,
   ]);
   function importSong(f: File) {
     if (!ready) return;
@@ -545,6 +564,12 @@ function Studio() {
   }
   function audio() {
     pick("audio/*,.mp3,.flac,.aac,.ogg,.wav,.m4a,.opus,.webm,.aiff,.aif,.caf", importSong);
+  }
+  function addToQueue() {
+    pickMany("audio/*,.mp3,.flac,.aac,.ogg,.wav,.m4a,.opus,.webm,.aiff,.aif,.caf", (files) => {
+      setQueue((current) => [...current, ...files]);
+      M(files.length + " canción(es) añadida(s) a la cola");
+    });
   }
   function media() {
     pick(".png,.jpg,.jpeg,.webp,.svg,.mp4,.webm,.glb,.gltf", (f) =>
@@ -1056,6 +1081,10 @@ function Studio() {
                   ? "Exploración sin música"
                   : s.file?.name || "Cargar audio"}
             </span>
+          </button>
+          <button className="file" onClick={addToQueue} title="Añadir canciones a la cola">
+            <Plus />
+            <span>Cola ({queue.length})</span>
           </button>
           {icon("Retroceder", <SkipBack />, () => scrub(s.time - 5))}
           <button className="play" title="Reproducir / pausa" onClick={play}>
