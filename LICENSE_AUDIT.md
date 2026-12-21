@@ -62,3 +62,5 @@ Se revisó paulrobello/fractals en el commit 97e99295d84982bab0c4aad6e9a3593c4f8
 GAGANANAIR/Mandelbulb- en fb16658e97bea4bcc48c6e1b25cba20638161a22 incluye licencia MIT de Gagan A Nair. Se probaron adaptaciones experimentales, que se descartaron por su resultado visual. No se distribuye su código ni sus recursos.
 
 Fractal Voyager declara MIT y ofrece fractales 2D con audio y soporte WebGL2. Queda como referencia para análisis posterior. Umbral de luz y Santuario infinito son shaders originales del estudio.
+
+Fractr, commit 1075ba7c552bdff29ce3184fa6cd0a4e03b920d2, contiene LICENSE MIT de Christopher Quadflieg. Se adaptó su estimador de distancia Mandelbox desde WGSL a GLSL para el recorrido 3D. Consulte FRACTR_LICENSE.txt y THIRD_PARTY_NOTICES.md. El resto del motor Fractr y sus recursos no se copiaron.

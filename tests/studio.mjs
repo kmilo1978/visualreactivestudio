@@ -33,11 +33,15 @@ try {
   await p.waitForTimeout(1200);
   await p.screenshot({ path: "studio-preview.png" });
   console.log("loaded");
+  await p.getByRole("button", { name: /^Exploración fractal 3D/ }).click();
+  await click("Viaje Mandelbox 3D");
+  await p.getByLabel("Posición", { exact: true }).fill("3");
+  await p.getByLabel("Giro", { exact: true }).fill("0.3");
   await p.getByRole("button", { name: /^Viajes inmersivos/ }).click();
   await click("Umbral de luz");
-  await p.getByRole("heading",{name:"Umbral de luz"}).waitFor();
+  await p.getByRole("heading", { name: "Umbral de luz" }).waitFor();
   await click("Santuario infinito");
-  await p.getByRole("heading",{name:"Santuario infinito"}).waitFor();
+  await p.getByRole("heading", { name: "Santuario infinito" }).waitFor();
   await p.getByRole("button", { name: /^Motor fractal 3D/ }).click();
   await click("Mandelbulbo profundo");
   await p.getByLabel("Distancia", { exact: true }).fill("2");
@@ -59,13 +63,21 @@ try {
   await click("Escena");
   assert.equal(await p.locator(".mark").count(), 1);
   await click("Mandelbrot");
-  await p.getByRole("heading",{name:"Mandelbrot",exact:true}).waitFor();
+  await p.getByRole("heading", { name: "Mandelbrot", exact: true }).waitFor();
   await p.waitForTimeout(300);
-  const visualA=await p.locator(".screen canvas").evaluate(c=>c.toDataURL());
+  const visualA = await p
+    .locator(".screen canvas")
+    .evaluate((c) => c.toDataURL());
   await click("Julia Set");
   await p.waitForTimeout(300);
-  const visualB=await p.locator(".screen canvas").evaluate(c=>c.toDataURL());
-  assert.notEqual(visualA,visualB,"manual selection must change render even with timeline markers");
+  const visualB = await p
+    .locator(".screen canvas")
+    .evaluate((c) => c.toDataURL());
+  assert.notEqual(
+    visualA,
+    visualB,
+    "manual selection must change render even with timeline markers",
+  );
   await click("Capas");
   const logo = p.waitForEvent("filechooser");
   await click("Imagen, vídeo o modelo");

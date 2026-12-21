@@ -4942,3 +4942,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~
 
+
+## Fractr
+
+El estimador Mandelbox de src/gallery/fractr.ts es una traducción y adaptación de src/shaders/sdf/mandelbox.wgsl de Fractr, commit 1075ba7c552bdff29ce3184fa6cd0a4e03b920d2, de Christopher Quadflieg. Distribuido bajo MIT. Las modificaciones incluyen traducción WGSL a GLSL, ruta de cámara y adaptación al análisis de audio del estudio. Se conserva el texto íntegro en FRACTR_LICENSE.txt.

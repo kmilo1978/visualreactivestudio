@@ -46,3 +46,9 @@ Se revisaron varios proyectos WebGL. Se descartó una primera adaptación de fó
 El reloj visual ya no cambia de posición según los medios. Las muestras de audio de pistas se interpolan temporalmente y la pulsación de zoom se redujo. La reacción sigue dependiendo de intensidad y banda. Esto corrige una fuente de movimiento discontinuo, pero no garantiza una tasa de fotogramas determinada. Las pruebas no midieron el rendimiento de la GPU del usuario.
 
 En la biblioteca, varias escenas generan profundidad aparente mediante capas y shaders. Mandelbulbo profundo y algunos fractales de la categoría Fractales utilizan estimación de distancia tridimensional, pero el estudio todavía no implementa un recorrido libre completo por fractales como los de una herramienta de renderizado especializada. Se conservaron componentes de Phase Viz y se integró Butterchurn con un preset propio. La mayoría de los demás repositorios auditados se utilizaron como referencia y no se incorporó su código.
+
+## Recorrido 3D con Fractr
+
+Se tradujo y adaptó el estimador Mandelbox del proyecto Fractr MIT, commit 1075ba7c552bdff29ce3184fa6cd0a4e03b920d2. Incluye ruta fija de cámara, controles de posición y orientación, iluminación, niebla y señal de audio. Se conservaron los 77 efectos anteriores.
+
+La prueba en Chrome con SwiftShader a 240×135 verificó cambios de imagen a través del tiempo, cámara y audio. El tiempo observado fue de alrededor de 157–192 ms por fotograma en ejecución por software y no demuestra fluidez en GPU física. ffprobe identificó VP9 320×180 con audio Opus en un WebM de 0,2 s. Se requieren pruebas largas, sincronización a lo largo de toda una canción y pruebas en la GPU del usuario antes de afirmar fluidez. La trayectoria es fija, no hay controles de navegación libre.

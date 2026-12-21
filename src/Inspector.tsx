@@ -152,10 +152,18 @@ export default function Inspector({
               scene?.category === "Partículas" ? "Densidad" : "Complejidad",
             )}
           {fx && range("brightness", "Brillo")}
-          {scene?.category === "Motor fractal 3D" && (
+          {(scene?.category === "Motor fractal 3D" ||
+            scene?.category === "Exploración fractal 3D") && (
             <details open>
               <summary>Cámara y profundidad</summary>
-              {range("cameraDistance", "Distancia", 8, 1.5)}
+              {range(
+                "cameraDistance",
+                scene?.category === "Exploración fractal 3D"
+                  ? "Posición"
+                  : "Distancia",
+                8,
+                1.5,
+              )}
               {range("cameraYaw", "Giro", 3.14, -3.14)}
               {range("cameraPitch", "Elevación", 1.3, -1.3)}
               {range("fogDensity", "Niebla", 4)}

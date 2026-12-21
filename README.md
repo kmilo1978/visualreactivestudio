@@ -79,3 +79,9 @@ Al seleccionar un efecto durante una secuencia se muestra ese efecto de inmediat
 ## Viajes inmersivos
 
 La categoría Viajes inmersivos incorpora Umbral de luz y Santuario infinito, dos recorridos originales con portales, arcos luminosos y respuesta al audio. El movimiento se calcula con el tiempo de la pista. Son composiciones en capas de profundidad aparente, no navegación libre por un fractal tridimensional. El movimiento se detiene al pausar la pista.
+
+## Exploración fractal 3D
+
+En Exploración fractal 3D, Viaje Mandelbox 3D recorre una ruta fija dentro y alrededor de una estructura Mandelbox. El estimador se adaptó de Fractr. La cámara puede orientarse con Giro y Elevación y desplazarse con Posición. La escala reacciona al audio. El movimiento es determinista para que vista previa y exportación usen la misma trayectoria.
+
+El cálculo 3D es exigente. Configuración permite reducir la resolución de vista previa. La prueba automatizada usa renderizado por software y no representa el rendimiento de una GPU real.
