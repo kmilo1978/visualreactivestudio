@@ -705,6 +705,10 @@ function Studio() {
           <Music2 />
           Importar audio
         </button>
+        <button className="import" onClick={externalAudio} title="Pegar enlace de YouTube o Spotify">
+          <Link2 />
+          Pegar enlace
+        </button>
         <button className="import" onClick={media} title="Subir una imagen o vídeo">
           <ImagePlus />
           Subir imagen
