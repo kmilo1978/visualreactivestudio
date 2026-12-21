@@ -68,6 +68,12 @@ const layer = z
     imageEcho: unit.default(0),
     imageKaleido: z.number().int().min(1).max(12).default(1),
     imageHue: z.number().min(-180).max(180).default(0),
+    glitchType: z.enum(["none", "rgb", "blocks", "tear", "smear", "slice", "mosaic", "scanlines", "static", "wave", "melt", "ghost", "crush", "drift", "shards"]).default("none"),
+    glitchAmount: unit.default(0),
+    glitchSpeed: num.max(4).default(1),
+    motionPreset: z.enum(["still", "sway", "push", "pull", "breathe", "orbit", "pan", "tilt", "spiral", "shake"]).default("still"),
+    motionAmount: unit.default(0),
+    trigger: z.enum(["always", "kick", "bass", "snare", "hats"]).default("always"),
   })
   .refine(
     (l) => Boolean(l.asset) === ["Imagen", "Vídeo", "Modelo"].includes(l.kind),
@@ -134,6 +140,12 @@ export const fresh = (id = "torus-knot"): Layer => ({
   imageEcho: 0,
   imageKaleido: 1,
   imageHue: 0,
+  glitchType: "none",
+  glitchAmount: 0,
+  glitchSpeed: 1,
+  motionPreset: "still",
+  motionAmount: 0,
+  trigger: "always",
 });
 export const schema = z.object({
   version: z.literal(1),

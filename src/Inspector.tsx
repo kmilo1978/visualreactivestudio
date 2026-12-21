@@ -290,6 +290,24 @@ export default function Inspector({
       {!fx && range("glow", "Halo")}
       {l.kind === "Imagen" && <details open>
         <summary>Recrear imagen</summary>
+        <label>Glitch
+          <select aria-label="Tipo de glitch" value={l.glitchType} onChange={(e) => change({ glitchType: e.target.value as Layer["glitchType"] })}>
+            {[['none','Ninguno'],['rgb','RGB split'],['blocks','Bloques'],['tear','Tear'],['smear','Smear'],['slice','Slice'],['mosaic','Mosaico'],['scanlines','Scanlines'],['static','Static'],['wave','Wave'],['melt','Melt'],['ghost','Ghost'],['crush','Crush'],['drift','Drift'],['shards','Shards']].map(([v,n]) => <option key={v} value={v}>{n}</option>)}
+          </select>
+        </label>
+        {range("glitchAmount", "Cantidad de glitch", 1)}
+        {range("glitchSpeed", "Velocidad de glitch", 4)}
+        <label>Movimiento
+          <select aria-label="Movimiento de imagen" value={l.motionPreset} onChange={(e) => change({ motionPreset: e.target.value as Layer["motionPreset"] })}>
+            {[['still','Quieto'],['sway','Balanceo'],['push','Acercar'],['pull','Alejar'],['breathe','Respirar'],['orbit','Órbita'],['pan','Paneo'],['tilt','Inclinación'],['spiral','Espiral'],['shake','Sacudida']].map(([v,n]) => <option key={v} value={v}>{n}</option>)}
+          </select>
+        </label>
+        {range("motionAmount", "Cantidad de movimiento", 1)}
+        <label>Activar con
+          <select aria-label="Activador de imagen" value={l.trigger} onChange={(e) => change({ trigger: e.target.value as Layer["trigger"] })}>
+            <option value="always">Siempre</option><option value="kick">Kick</option><option value="bass">Graves</option><option value="snare">Snare</option><option value="hats">Hats</option>
+          </select>
+        </label>
         {range("imageWarp", "Ondulación", 1)}
         {range("imageEcho", "Eco", 1)}
         <label>Simetría de imagen

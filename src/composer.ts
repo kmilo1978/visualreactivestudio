@@ -192,8 +192,21 @@ export class Composer {
         if (src) {
           if (l.kind === "Imagen") {
             const warp = l.imageWarp * (0.5 + amp * l.intensity);
-            c.filter = `hue-rotate(${l.imageHue + amp * 45}deg) saturate(${1 + warp * 1.5}) contrast(${1 + warp * .35})`;
+            const trigger = l.trigger === "always" ? 1 : l.trigger === "kick" ? a.beat : l.trigger === "bass" ? a.low : l.trigger === "snare" ? a.mid : a.high;
+            const pulse = Math.max(0, Math.min(1, trigger));
+            const glitch = l.glitchAmount * (l.trigger === "always" ? 1 : pulse);
+            c.filter = `hue-rotate(${l.imageHue + amp * 45}deg) saturate(${1 + warp * 1.5}) contrast(${1 + warp * .35})${glitch && l.glitchType === "ghost" ? ` blur(${glitch * 3}px)` : ""}`;
             if (warp > 0) c.translate(Math.sin(t * 1.7) * warp * w * .025, Math.cos(t * 1.3) * warp * h * .02);
+            const m = l.motionAmount * pulse, phase = t * (0.7 + l.glitchSpeed * .2);
+            if (l.motionPreset === "sway") c.rotate(Math.sin(phase) * m * .12);
+            if (l.motionPreset === "push") c.scale(1 + m * .18, 1 + m * .18);
+            if (l.motionPreset === "pull") c.scale(1 - m * .14, 1 - m * .14);
+            if (l.motionPreset === "breathe") c.scale(1 + Math.sin(phase) * m * .12, 1 + Math.sin(phase) * m * .12);
+            if (l.motionPreset === "orbit") c.translate(Math.cos(phase) * m * w * .04, Math.sin(phase) * m * h * .04);
+            if (l.motionPreset === "pan") c.translate(Math.sin(phase) * m * w * .08, 0);
+            if (l.motionPreset === "tilt") c.rotate(Math.sin(phase) * m * .2);
+            if (l.motionPreset === "spiral") { c.rotate(phase * m * .12); c.scale(1 + m * .12, 1 + m * .12); }
+            if (l.motionPreset === "shake") c.translate(Math.sin(phase * 9) * m * w * .012, Math.cos(phase * 11) * m * h * .012);
           }
           const x = "videoWidth" in src ? src.videoWidth : src.width,
             y = "videoHeight" in src ? src.videoHeight : src.height;
@@ -214,6 +227,13 @@ export class Composer {
               }
               c.restore();
             } else c.drawImage(src, (-x * r) / 2, (-y * r) / 2, x * r, y * r);
+            if (l.kind === "Imagen" && l.glitchAmount > 0 && l.glitchType !== "none" && l.glitchType !== "ghost") {
+              const g = l.glitchAmount, dx = Math.sin(t * l.glitchSpeed * 17) * g * w * .025;
+              c.save(); c.globalCompositeOperation = "screen"; c.globalAlpha *= g * .45;
+              if (["rgb", "drift", "shards"].includes(l.glitchType)) { c.filter = "hue-rotate(120deg)"; c.drawImage(src, (-x * r) / 2 + dx, (-y * r) / 2, x * r, y * r); }
+              else { c.translate(dx, Math.sin(t * 13) * g * h * .02); c.drawImage(src, (-x * r) / 2, (-y * r) / 2, x * r, y * r); }
+              c.restore();
+            }
           }
           if (l.kind === "Imagen" && l.imageEcho > 0) {
             c.globalAlpha *= l.imageEcho * .35;
