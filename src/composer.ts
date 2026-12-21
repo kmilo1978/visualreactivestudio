@@ -1,4 +1,5 @@
-import { Gallery, effects } from "./gallery";
+import { progress, type Transition } from "./gallery/mixer";
+import { Gallery, effects, type Blend } from "./gallery";
 import type { Sound, Features } from "./sound";
 import { Media } from "./media";
 import type { Layer, Project } from "./project";
@@ -42,7 +43,6 @@ export class Composer {
           : (left?.value ?? right?.value ?? l.intensity);
       const period = 480 / (s.bpm || 120);
       const auto = Math.floor(t / period);
-      const mix = p.auto ? Math.min(1, (t % period) * 2) : 1;
       const id = p.auto
         ? effects[
             (auto * 7 +
@@ -54,16 +54,8 @@ export class Composer {
               effects.length
           ].id
         : cue?.id || l.id;
-      const k =
-        p.auto && auto > 0
-          ? mix
-          : cue && !p.auto && cue.transition !== "Corte"
-            ? Math.min(1, (t - cue.t) * 1.6)
-            : 1;
-      c.save();
-      if (k < 1 && p.auto) {
-        const prev =
-          effects[
+      const previous = p.auto
+        ? effects[
             ((auto - 1) * 7 +
               (auto > 1 ? Math.floor(s.energyAt((auto - 1) * period) * 5) : 0) +
               Math.max(
@@ -71,35 +63,42 @@ export class Composer {
                 effects.findIndex((e) => e.id === l.id),
               )) %
               effects.length
-          ];
-        this.layer(c, { ...l, id: prev.id, intensity: v }, t, a);
-      } else if (k < 1 && cue) {
+          ]?.id
+        : cues.at(-2)?.id || l.id;
+      const mode: Transition = p.auto ? "Fundido" : cue?.transition || "Corte";
+      const elapsed = p.auto ? t % period : t - (cue?.t ?? t);
+      const amount =
+        p.auto && auto === 0
+          ? 1
+          : progress(elapsed, p.auto ? 1.5 : (cue?.duration ?? 0.625), mode);
+      const incoming = { ...l, id, intensity: v };
+      if (amount < 1 && previous && previous !== "milk" && id !== "milk") {
+        this.layer(c, incoming, t, a, {
+          id: previous,
+          params: { ...l, intensity: v },
+          mode,
+          amount,
+        });
+      } else {
+        if (amount < 1 && previous)
+          this.layer(c, { ...l, id: previous, intensity: v }, t, a);
         this.layer(
           c,
-          { ...l, id: cues.at(-2)?.id || l.id, intensity: v },
+          { ...incoming, opacity: l.opacity * (amount < 1 ? amount : 1) },
           t,
           a,
         );
-        if (cue.transition === "Zoom") {
-          c.translate(w / 2, h / 2);
-          c.scale(2 - k, 2 - k);
-          c.translate(-w / 2, -h / 2);
-        }
-        if (cue.transition === "Deslizar") c.translate((1 - k) * w, 0);
-        if (cue.transition === "Glitch")
-          c.translate(Math.sin(t * 177) * w * 0.15 * (1 - k), 0);
       }
-      this.layer(c, { ...l, id, intensity: v, opacity: l.opacity * k }, t, a);
-      if (!p.auto && k < 1 && ["Flash", "Negro"].includes(cue!.transition)) {
-        c.fillStyle = cue!.transition === "Flash" ? "white" : "black";
-        c.globalAlpha = Math.sin(Math.PI * k);
-        c.fillRect(0, 0, w, h);
-      }
-      c.restore();
     });
     return a;
   }
-  layer(c: CanvasRenderingContext2D, l: Layer, t: number, a: Features) {
+  layer(
+    c: CanvasRenderingContext2D,
+    l: Layer,
+    t: number,
+    a: Features,
+    blend?: Blend,
+  ) {
     const { width: w, height: h } = c.canvas;
     const amp =
       l.band === 6 ? a.beat : l.band < 0 ? a.volume : a.bands[l.band] || 0;
@@ -144,6 +143,7 @@ export class Composer {
               t,
               l,
               f,
+              blend,
             );
       if (src) {
         c.imageSmoothingEnabled = !l.pixel;

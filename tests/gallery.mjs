@@ -78,11 +78,11 @@ try {
     gallery.dispose();
     return imgs;
   });
-  if (errors.length || new Set(images.map(([, img]) => img)).size !== 56)
+  if (errors.length || new Set(images.map(([, img]) => img)).size !== 74)
     throw Error("Gallery verification failed");
   await mkdir("public/thumbs", { recursive: true });
   if (process.env.CONTACT) {
-    await page.setViewportSize({ width: 900, height: 1188 });
+    await page.setViewportSize({ width: 900, height: 1620 });
     await page.setContent(
       '<body style="margin:0;font-size:0">' +
         images.map(([, img]) => '<img width="180" src="' + img + '">').join(""),
@@ -94,7 +94,7 @@ try {
       "public/thumbs/" + id + ".webp",
       Buffer.from(data.split(",")[1], "base64"),
     );
-  console.log("56 distinct scenes rendered with two audio frames each");
+  console.log("74 distinct scenes rendered with two audio frames each");
 } finally {
   await browser?.close();
   await server.close();

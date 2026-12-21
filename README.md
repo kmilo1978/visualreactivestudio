@@ -63,3 +63,7 @@ En Ajustes abre Reacción a la música. Con Todas las bandas, Graves modula la e
 Elige una de las siete categorías visibles. Todos restablece el filtro y el corazón muestra los favoritos. El buscador consulta también las descripciones. Prueba «hongos» o «mandala» en Todos.
 
 Arte psicodélico incluye Bosque astral y Ojo solar. Los graves impulsan la escala, los medios alteran el movimiento y los agudos encienden esporas o reflejos. Usa Complejidad para ajustar la densidad de esporas o la luminosidad de las órbitas. Las dos imágenes de base están incluidas en public/art y se procesan mediante shaders locales.
+
+## Escenas profundas y transiciones
+
+Las categorías Cosmos, Santuarios, Trance y Fractales profundos contienen 18 escenas nuevas. Para programar una transición, selecciona un efecto y pulsa Escena en el punto deseado de la línea de tiempo. Elige el tipo y la duración en segundos antes de añadir el punto. La transición mezcla ambas escenas al reproducir y exportar. Orbit Loom usa una mezcla básica cuando participa en una transición.

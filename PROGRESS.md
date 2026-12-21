@@ -24,3 +24,7 @@ Añadidas cuatro escenas GLSL originales en la categoría Inmersivas, cuatro pre
 ## Biblioteca con filtros y arte psicodélico
 
 Siete categorías, búsqueda por texto descriptivo y dos ilustraciones locales reactivas. Chrome comprobó la categoría de arte, ambas tarjetas y la búsqueda por hongos. La galería validó 56 imágenes distintas con dos señales cada una. Se mantienen las limitaciones de la primera versión.
+
+## Escenas profundas
+
+Se añadieron 18 escenas hasta un total de 74 y siete transiciones adicionales. Los 74 efectos generaron imágenes distintas con dos señales de prueba. Se verificaron los 13 tipos de transición distintos al corte en Chrome, incluidas sus imágenes intermedias. La compilación, 14 pruebas unitarias y el recorrido de interfaz y exportación WebM pasaron. El tiempo de transición se guarda por escena. Las transiciones con Orbit Loom usan mezcla básica.

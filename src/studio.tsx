@@ -120,6 +120,7 @@ function Studio() {
     [transition, B] =
       useState<Project["marks"][number]["transition"]>("Fundido"),
     [snap, N] = useState(false),
+    [duration, SetDuration] = useState(1.5),
     [, tick] = useState(0);
   const canvas = useRef<HTMLCanvasElement>(null),
     meter = useRef<HTMLDivElement>(null),
@@ -510,6 +511,7 @@ function Studio() {
         {
           t,
           transition,
+          duration,
           ...(mode === 1
             ? { id: l.id }
             : mode === 2
@@ -520,7 +522,8 @@ function Studio() {
     });
   }
   const visible = [
-    ...effects.slice(54),
+    ...effects.slice(56),
+    ...effects.slice(54, 56),
     ...effects.slice(50, 54),
     ...effects.slice(0, 50),
   ].filter(
@@ -635,6 +638,10 @@ function Studio() {
         <div className="categories" role="group" aria-label="Categorías">
           {[
             "Todos",
+            "Fractales profundos",
+            "Cosmos",
+            "Santuarios",
+            "Trance",
             "Arte psicodélico",
             "Inmersivas",
             "Fractales",
@@ -1063,7 +1070,19 @@ function Studio() {
           </button>
           {icon("Marcador", <Flag />, () => mark(0))}
           {icon("Keyframe de intensidad", <Diamond />, () => mark(2))}
+          <input
+            aria-label="Duración de transición"
+            type="number"
+            min="0.1"
+            max="10"
+            step="0.1"
+            value={duration}
+            onChange={(e) =>
+              SetDuration(Math.min(10, Math.max(0.1, +e.target.value)))
+            }
+          />
           <select
+            aria-label="Transición"
             value={transition}
             onChange={(e) => B(e.target.value as typeof transition)}
           >
@@ -1075,6 +1094,13 @@ function Studio() {
               "Deslizar",
               "Glitch",
               "Negro",
+              "Iris",
+              "Neblina",
+              "Vórtice",
+              "Prisma",
+              "Enfoque",
+              "Marea",
+              "Aurora",
             ].map((x) => (
               <option key={x}>{x}</option>
             ))}

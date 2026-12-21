@@ -103,6 +103,7 @@ export const schema = z.object({
         t: z.number().min(0).max(86400),
         id: id.optional(),
         value: num.optional(),
+        duration: z.number().min(0.1).max(10).optional(),
         transition: z.enum([
           "Corte",
           "Fundido",
@@ -111,6 +112,13 @@ export const schema = z.object({
           "Deslizar",
           "Glitch",
           "Negro",
+          "Iris",
+          "Neblina",
+          "Vórtice",
+          "Prisma",
+          "Enfoque",
+          "Marea",
+          "Aurora",
         ]),
       }),
     )

@@ -1,3 +1,9 @@
+import { Mixer, type Transition } from "./mixer";
+import { sanctuary } from "./sanctuary";
+import { cosmos } from "./cosmos";
+import { trance } from "./trance";
+import { depth } from "./depth";
+const inner = [...cosmos, ...sanctuary, ...trance, ...depth];
 import * as T from "three";
 import { shape, meshVertex, meshFragment } from "./geometry";
 import { cloud, pointsVertex, pointsFragment } from "./particles";
@@ -61,7 +67,7 @@ const palettes = [
   ["#2848ed", "#73bcff"],
   ["#e8671e", "#ffe08b"],
 ];
-export const effects = names.flatMap((row, g) =>
+const original = names.flatMap((row, g) =>
   row.split("|").map((name, j) => {
     const i = g * 10 + j;
     const [color, color2] = palettes[(i * 7 + g) % palettes.length];
@@ -85,6 +91,29 @@ export const effects = names.flatMap((row, g) =>
   }),
 );
 
+export const journeys = inner.map(
+  ({ name, description, color, color2 }, index) => ({
+    name,
+    description,
+    color,
+    color2,
+    id: "viaje-" + (index + 1),
+    category:
+      index >= 15
+        ? "Fractales profundos"
+        : ["Cosmos", "Santuarios", "Trance"][Math.floor(index / 5)],
+    engine: "GLSL",
+    license: "Original",
+    cost: "high",
+  }),
+);
+export const effects = [...original, ...journeys];
+export type Blend = {
+  id: string;
+  params: Params;
+  mode: Transition;
+  amount: number;
+};
 function color(s: string) {
   return new T.Color().setStyle(s, T.LinearSRGBColorSpace);
 }
@@ -101,6 +130,7 @@ export class Gallery {
   });
   private camera = new T.PerspectiveCamera(43, 1, 0.05, 60);
   private buffer = target();
+  private mixer = new Mixer();
   private scratch = [
     new T.WebGLRenderTarget(1, 1, { depthBuffer: false }),
     new T.WebGLRenderTarget(1, 1, { depthBuffer: false }),
@@ -192,7 +222,13 @@ export class Gallery {
       new T.ShaderMaterial({
         uniforms: this.u,
         vertexShader: quad,
-        fragmentShader: screen + (iterative(i) ? iterate(i) : field(i)),
+        fragmentShader:
+          screen +
+          (i >= original.length
+            ? inner[i - original.length].shader
+            : iterative(i)
+              ? iterate(i)
+              : field(i)),
       }),
     );
   }
@@ -203,7 +239,33 @@ export class Gallery {
     timeSeconds: number,
     p: Params,
     a: Features,
+    blend?: Blend,
+    target?: T.WebGLRenderTarget,
   ): HTMLCanvasElement {
+    if (blend && blend.amount < 1) {
+      this.mixer.resize(width, height);
+      this.render(
+        blend.id,
+        width,
+        height,
+        timeSeconds,
+        blend.params,
+        a,
+        undefined,
+        this.mixer.from,
+      );
+      this.render(
+        id,
+        width,
+        height,
+        timeSeconds,
+        p,
+        a,
+        undefined,
+        this.mixer.to,
+      );
+      return this.mixer.draw(this.gpu, this.camera, blend.mode, blend.amount);
+    }
     const i = effects.findIndex((e) => e.id === id);
     if (i < 0) throw Error("Efecto desconocido: " + id);
     const gpu = this.gpu,
@@ -214,7 +276,7 @@ export class Gallery {
     if (canvas.width !== width || canvas.height !== height)
       gpu.setSize(width, height, false);
     this.buffer.setSize(width, height);
-    if (i >= 54) {
+    if (i >= 54 && i < original.length) {
       u.artwork.value = this.pictures[i - 54] ?? null;
       if (!u.artwork.value) throw Error("Cargando ilustración…");
     }
@@ -229,15 +291,17 @@ export class Gallery {
     u.m.value = a.mid * p.intensity;
     const t = (u.t.value = timeSeconds * p.speed + 0.16 * u.m.value);
     const fit =
-      i === 0
-        ? 0.8
-        : i === 2
-          ? 0.69
-          : i === 13 || i === 14 || i === 4 || i === 9
-            ? 0.83
-            : i === 12
-              ? 1.19
-              : 1;
+      i >= original.length
+        ? (1 + 0.22 * u.b.value) / (1 + u.b.value)
+        : i === 0
+          ? 0.8
+          : i === 2
+            ? 0.69
+            : i === 13 || i === 14 || i === 4 || i === 9
+              ? 0.83
+              : i === 12
+                ? 1.19
+                : 1;
     const z = (u.zoom.value = Math.max(0.05, p.scale) * (1 + u.b.value) * fit);
     u.angle.value = p.rotation;
     u.k.value = p.complexity;
@@ -287,7 +351,7 @@ export class Gallery {
       gpu.setRenderTarget(this.buffer);
       gpu.render(obj, cam);
     }
-    gpu.setRenderTarget(null);
+    gpu.setRenderTarget(target ?? null);
     u.src.value = this.buffer.texture;
     gpu.render(this.post, cam);
     return canvas;
@@ -298,6 +362,7 @@ export class Gallery {
       if (meshes(i)) o.geometry.dispose();
     });
     this.pictures.forEach((pic) => pic.dispose());
+    this.mixer.dispose();
     this.cache.clear();
     this.post.material.dispose();
     this.plane.dispose();
