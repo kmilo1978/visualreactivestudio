@@ -710,6 +710,12 @@ function Studio() {
           Subir imagen
         </button>
         {icon("Configuración", <Settings2 />, () => D("Configuración"))}
+        <button className="header-action" onClick={resetStudio} title="Quitar capas y empezar un proyecto limpio">
+          <RotateCcw /> Empezar de cero
+        </button>
+        <button className="header-action" onClick={clearFavorites} disabled={!fav.length} title="Eliminar todos los favoritos">
+          <Trash2 /> Limpiar favoritos
+        </button>
         {installPrompt && <button onClick={install} title="Instalar Visual Reactive Studio">Instalar app</button>}
         <button onClick={() => V(true)}>
           <Radio />
