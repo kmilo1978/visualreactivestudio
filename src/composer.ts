@@ -198,8 +198,23 @@ export class Composer {
           const x = "videoWidth" in src ? src.videoWidth : src.width,
             y = "videoHeight" in src ? src.videoHeight : src.height;
           const r = Math.min(w / x, h / y);
-          if (Number.isFinite(r))
-            c.drawImage(src, (-x * r) / 2, (-y * r) / 2, x * r, y * r);
+          if (Number.isFinite(r)) {
+            const segments = Math.max(1, Math.min(12, Math.round(l.imageKaleido || 1)));
+            if (l.kind === "Imagen" && segments > 1) {
+              const wedge = (Math.PI * 2) / segments;
+              c.save();
+              c.globalCompositeOperation = "screen";
+              c.globalAlpha *= 0.82;
+              for (let i = 0; i < segments; i++) {
+                c.save();
+                c.rotate(i * wedge + t * l.rotation * 0.08);
+                c.scale(i % 2 ? -1 : 1, 1);
+                c.drawImage(src, (-x * r) / 2, (-y * r) / 2, x * r, y * r);
+                c.restore();
+              }
+              c.restore();
+            } else c.drawImage(src, (-x * r) / 2, (-y * r) / 2, x * r, y * r);
+          }
           if (l.kind === "Imagen" && l.imageEcho > 0) {
             c.globalAlpha *= l.imageEcho * .35;
             c.globalCompositeOperation = "screen";
