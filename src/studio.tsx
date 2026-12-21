@@ -42,6 +42,7 @@ import {
   RotateCcw,
   Diamond,
   Radio,
+  Link2,
 } from "lucide-react";
 import { effects } from "./gallery";
 import { Sound } from "./sound";
@@ -565,6 +566,18 @@ function Studio() {
   function audio() {
     pick("audio/*,.mp3,.flac,.aac,.ogg,.wav,.m4a,.opus,.webm,.aiff,.aif,.caf", importSong);
   }
+  function externalAudio() {
+    const raw = prompt("Pega un enlace de YouTube o Spotify");
+    if (!raw) return;
+    let url: URL;
+    try { url = new URL(raw); } catch { return M("Enlace no válido"); }
+    const host = url.hostname.replace(/^www\./, "");
+    if (!["youtube.com", "youtu.be", "open.spotify.com"].includes(host))
+      return M("Solo se admiten enlaces de YouTube o Spotify");
+    const popup = window.open(url.toString(), "vrs-external-audio", "popup,width=980,height=620");
+    if (!popup) return M("Permite ventanas emergentes para abrir el reproductor");
+    M("Reproductor oficial abierto. Usa audio local o micrófono para la reacción visual.");
+  }
   function addToQueue() {
     pickMany("audio/*,.mp3,.flac,.aac,.ogg,.wav,.m4a,.opus,.webm,.aiff,.aif,.caf", (files) => {
       setQueue((current) => [...current, ...files]);
@@ -852,6 +865,10 @@ function Studio() {
           <button className="song" onClick={audio} disabled={!ready}>
             <Music2 />
             Subir música
+          </button>
+          <button className="song" onClick={externalAudio} title="Abrir reproductor oficial de YouTube o Spotify">
+            <Link2 />
+            Enlace
           </button>
           <button
             aria-pressed={s.autonomous}
