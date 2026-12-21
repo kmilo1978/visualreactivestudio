@@ -35,8 +35,20 @@ try {
   console.log("loaded");
   await p.getByRole("button", { name: /^Exploración fractal 3D/ }).click();
   await click("Viaje Mandelbox 3D");
-  await p.getByLabel("Posición", { exact: true }).fill("3");
+  await p.getByLabel("Perspectiva", { exact: true }).fill("3");
   await p.getByLabel("Giro", { exact: true }).fill("0.3");
+  await click("Sin música");
+  await p.getByText("Exploración sin música").waitFor();
+  await click("Reproducir / pausa");
+  await p.waitForFunction(
+    () => document.querySelector(".transport b")?.textContent !== "0:00.0",
+  );
+  await click("Exportar");
+  const silentOption = p.getByLabel(/Incluir audio/);
+  assert.equal(await silentOption.isDisabled(), true);
+  assert.equal(await silentOption.isChecked(), false);
+  await click("Cerrar");
+  await click("Sin música");
   await p.getByRole("button", { name: /^Viajes inmersivos/ }).click();
   await click("Umbral de luz");
   await p.getByRole("heading", { name: "Umbral de luz" }).waitFor();

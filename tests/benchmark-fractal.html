@@ -1,0 +1,27 @@
+<!doctype html><html><body style="background:#090817;color:#ddd;font-family:system-ui;margin:24px"><p id="status">Midiendo la reproducción durante 8 segundos…</p><canvas id="preview" width="960" height="540" style="width:min(100%,800px)"></canvas><pre id="result"></pre><script type="module">
+import {Gallery} from '/src/gallery/index.ts';
+const status=document.querySelector('#status'),result=document.querySelector('#result');
+try{
+ const g=new Gallery();await g.ready;
+ const p={speed:1,intensity:1,scale:1,rotation:0,complexity:1,brightness:1,color:'#6347e7',color2:'#35d8c6',background:'#060518',cameraDistance:2.7,cameraYaw:0,cameraPitch:0,fogDensity:1,lightPower:1};
+ const a={low:.2,mid:.15,high:.1,beat:0,volume:.2};
+ const gl=g.gpu.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
+ const renderer=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'No disponible';
+ const ctx=document.querySelector('#preview').getContext('2d');
+ g.render('viaje-22',960,540,0,p,a);gl.finish();
+ let frames=0,intervals=[],last=0,start=0,cost=[];
+ await new Promise(resolve=>{
+  function frame(now){
+   if(!start){start=now;last=now}
+   if(frames>0)intervals.push(now-last);
+   last=now;let before=performance.now();
+   const image=g.render('viaje-22',960,540,(now-start)/1000,p,a);
+   ctx.drawImage(image,0,0);cost.push(performance.now()-before);frames++;
+   if(now-start>=8000)resolve();else requestAnimationFrame(frame);
+  }requestAnimationFrame(frame)
+ });
+ intervals.sort((a,b)=>a-b);cost.sort((a,b)=>a-b);
+ result.textContent=JSON.stringify({renderer,width:960,height:540,frames,seconds:8,averageFps:frames/8,medianFrameMs:intervals[Math.floor(intervals.length*.5)],p95FrameMs:intervals[Math.floor(intervals.length*.95)],medianRenderMs:cost[Math.floor(cost.length*.5)],glError:gl.getError()});
+ status.textContent='Listo';g.dispose();
+}catch(e){status.textContent='Error '+String(e)}
+</script></body></html>

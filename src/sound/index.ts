@@ -42,6 +42,9 @@ export class Sound {
   private to = 0;
   private repeat = false;
   private request = 0;
+  autonomous = false;
+  private silentRunning = false;
+  private trackRange: [number, number] = [0, 0];
 
   get volume() {
     return this.level;
@@ -54,11 +57,27 @@ export class Sound {
   get isLive() {
     return !!this.stream;
   }
+  setAutonomous(enabled: boolean) {
+    if (enabled === this.autonomous) return;
+    const resume = this.playing && !this.isLive;
+    this.pause();
+    if (enabled) {
+      this.trackRange = [this.from, this.to];
+      this.from = 0;
+      this.to = 900;
+    }
+    this.autonomous = enabled;
+    if (!enabled) {
+      [this.from, this.to] = this.trackRange;
+      this.offset = Math.min(this.offset, this.duration);
+    }
+    if (resume) this.play();
+  }
   get playing() {
-    return !!this.source || this.isLive;
+    return !!this.source || this.isLive || this.silentRunning;
   }
   get duration() {
-    return this.buffer?.duration ?? 0;
+    return this.autonomous ? 900 : (this.buffer?.duration ?? 0);
   }
   get time() {
     if (!this.playing || !this.ctx) return this.offset;
@@ -66,6 +85,10 @@ export class Sound {
     if (this.isLive) return t;
     if (this.loop && t >= this.end && this.end > this.start)
       return this.start + ((t - this.start) % (this.end - this.start));
+    if (this.silentRunning && t >= this.duration) {
+      this.silentRunning = false;
+      this.offset = this.duration;
+    }
     return Math.min(this.duration, t);
   }
   get start() {
@@ -118,6 +141,7 @@ export class Sound {
     if (token !== this.request)
       throw new DOMException("Carga cancelada", "AbortError");
     this.stop();
+    this.autonomous = false;
     this.file = file;
     this.buffer = buffer;
     this.from = 0;
@@ -147,6 +171,7 @@ export class Sound {
       meter.fftSize = FFT_SIZE;
       input.connect(meter);
       this.stop();
+      this.autonomous = false;
       this.input = input;
       this.meter = meter;
       this.stream = stream;
@@ -164,11 +189,20 @@ export class Sound {
     }
   }
   play() {
-    if (this.playing || !this.buffer) return;
+    if (this.playing || (!this.buffer && !this.autonomous)) return;
     const ctx = this.context();
     void ctx.resume();
+    if (this.autonomous) {
+      if (!this.buffer && this.to <= this.from) this.to = this.duration;
+      if (this.offset >= this.duration) this.offset = 0;
+      if (this.loop && (this.offset < this.start || this.offset >= this.end))
+        this.offset = this.start;
+      this.clock = ctx.currentTime;
+      this.silentRunning = true;
+      return;
+    }
     const source = ctx.createBufferSource();
-    source.buffer = this.buffer;
+    source.buffer = this.buffer!;
     source.connect(this.gain!);
     if (this.loop) {
       source.loop = true;
@@ -189,6 +223,7 @@ export class Sound {
   }
   pause() {
     this.offset = this.time;
+    this.silentRunning = false;
     if (this.source) {
       this.source.onended = null;
       this.source.stop();
@@ -209,17 +244,18 @@ export class Sound {
     this.offset = 0;
   }
   seek(seconds: number) {
-    if (!this.buffer) return;
+    if (!this.buffer && !this.autonomous) return;
     const resume = this.playing;
     this.pause();
     this.offset = Math.min(this.duration, Math.max(0, seconds));
     if (resume) this.play();
   }
   energyAt(time: number) {
-    if (this.isLive) return 0;
+    if (this.isLive || this.autonomous) return 0;
     return this.raw[Math.floor(time * fps)]?.volume ?? 0;
   }
   frame(time: number): Features {
+    if (this.autonomous && !this.isLive) return quiet();
     if (this.meter && this.ctx) {
       const now = this.ctx.currentTime,
         dt = now - this.lastRead;
@@ -259,7 +295,11 @@ export class Sound {
       const i = this.cache.length;
       this.cache.push(smooth(this.raw[i], this.cache[i - 1] ?? quiet(), this));
     }
-    return interpolateFeatures(this.cache[index], this.cache[next], position - index);
+    return interpolateFeatures(
+      this.cache[index],
+      this.cache[next],
+      position - index,
+    );
   }
   dispose() {
     this.stop();

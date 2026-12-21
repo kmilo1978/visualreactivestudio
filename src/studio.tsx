@@ -170,6 +170,15 @@ function Studio() {
     set({ ...p, ...patch });
   }
   function change(patch: Partial<Layer>, group = true) {
+    if (l.kind === "FX" && l.id === "viaje-22" && patch.speed !== undefined) {
+      patch = {
+        ...patch,
+        pathOffset: Math.max(
+          -10800,
+          Math.min(10800, l.pathOffset + s.time * (l.speed - patch.speed)),
+        ),
+      };
+    }
     if (!l.locked || "locked" in patch)
       edit(
         {
@@ -771,6 +780,17 @@ function Studio() {
             <Music2 />
             Subir música
           </button>
+          <button
+            aria-pressed={s.autonomous}
+            title="Reproduce la animación sin música ni reacción al audio"
+            className={s.autonomous ? "active" : ""}
+            onClick={() => {
+              s.setAutonomous(!s.autonomous);
+              refresh();
+            }}
+          >
+            Sin música
+          </button>
           <button onClick={toggle} className={p.auto ? "active" : ""}>
             <Shuffle />
             Auto
@@ -971,7 +991,11 @@ function Studio() {
           <button className="file" onClick={audio}>
             <Music2 />
             <span>
-              {s.isLive ? "En directo" : s.file?.name || "Cargar audio"}
+              {s.isLive
+                ? "En directo"
+                : s.autonomous
+                  ? "Exploración sin música"
+                  : s.file?.name || "Cargar audio"}
             </span>
           </button>
           {icon("Retroceder", <SkipBack />, () => scrub(s.time - 5))}
@@ -1009,7 +1033,13 @@ function Studio() {
             />
           </div>
           <u />
-          <b>{s.isLive ? "LIVE" : (s.bpm || "—") + " BPM"}</b>
+          <b>
+            {s.isLive
+              ? "LIVE"
+              : s.autonomous
+                ? "Sin audio"
+                : (s.bpm || "—") + " BPM"}
+          </b>
           <div ref={meter} className="meter">
             {Array.from({ length: 6 }, (_, i) => (
               <i key={i} />
@@ -1032,7 +1062,7 @@ function Studio() {
             <path
               stroke="#a48afc"
               strokeWidth="1.45"
-              d={s.waveform
+              d={(s.autonomous ? [] : s.waveform)
                 .map((a, i) => "M" + 2 * i + " " + (50 - a * 49) + "v" + a * 98)
                 .join(" ")}
             />

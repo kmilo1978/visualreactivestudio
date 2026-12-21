@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { movie, supported, type Options } from "./movie";
 import { dims, download, type Project } from "./project";
 import { Composer } from "./composer";
@@ -17,7 +17,7 @@ export default function Output({
   const [h, H] = useState(720),
     [fps, F] = useState(30),
     [mb, M] = useState(8),
-    [audio, A] = useState(true),
+    [audio, A] = useState(!s.autonomous),
     [start, S] = useState(s.start),
     [end, E] = useState(s.end),
     [progress, P] = useState(0),
@@ -25,6 +25,17 @@ export default function Output({
     [error, X] = useState(""),
     [caps, C] = useState<string[]>([]);
   const [width, height] = dims(p, h);
+  const buffer = useMemo(
+    () =>
+      s.autonomous
+        ? new AudioBuffer({
+            numberOfChannels: 1,
+            length: 900 * 8000,
+            sampleRate: 8000,
+          })
+        : s.buffer,
+    [s.autonomous, s.buffer],
+  );
   const o: Options = {
     width,
     height,
@@ -39,9 +50,9 @@ export default function Output({
   useEffect(() => {
     let active = true;
     C([]);
-    if (s.buffer)
+    if (buffer)
       for (const format of ["webm", "mp4"] as const)
-        supported({ ...o, format }, s.buffer)
+        supported({ ...o, format }, buffer)
           .then((ok) => {
             if (active && ok) C((x) => [...x, key + format]);
           })
@@ -63,7 +74,7 @@ export default function Output({
       await engine.gallery.ready;
       const blob = await movie(
         { ...o, format },
-        s.buffer!,
+        buffer!,
         async (canvas, t) => {
           await engine.media.seek(
             p.layers
@@ -137,7 +148,12 @@ export default function Output({
           />
         </label>
         <label>
-          <input type="checkbox" checked={audio} onChange={() => A(!audio)} />
+          <input
+            type="checkbox"
+            checked={audio}
+            disabled={s.autonomous}
+            onChange={() => A(!audio)}
+          />
           Incluir audio · ≈{" "}
           {Math.max(
             0,
@@ -179,4 +195,3 @@ export default function Output({
     </section>
   );
 }
-

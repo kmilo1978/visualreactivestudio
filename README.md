@@ -25,6 +25,10 @@ El servidor de previsualización solo sirve ficheros. Con el puerto anterior ent
 
 ## Sesión rápida
 
+Para explorar sin pista, selecciona **Sin música** y pulsa reproducir. El reloj independiente permite recorrer hasta 15 minutos; al volver a la música se recupera el rango anterior. En «Exploración fractal 3D», **Viaje Mandelbox 3D** ofrece una cámara con recorrido reproducible por semilla. La velocidad, perspectiva, niebla y luz se ajustan en el inspector. La exportación de una exploración silenciosa no incluye audio.
+
+El recorrido se aproxima a la superficie mediante un estimador de distancia: no garantiza atravesar cavidades conectadas ni detección exacta de colisiones. El desplazamiento y las variaciones de escala son deliberadamente graduales. El rendimiento y la fluidez dependen del dispositivo, la resolución y las capas activas; conviene probar un fragmento antes de una exportación larga.
+
 1. Pulsa espacio o el botón de reproducción. El nombre de la pista abre el selector de archivos. En Audio puedes volver a la demo, activar el micrófono o compartir una pestaña con sonido. Detener libera la captura. La compatibilidad con AAC, FLAC y el sonido del sistema depende del navegador.
 2. Busca un efecto, elígelo y ajusta sus controles. El corazón guarda un favorito. Prueba la banda de graves en la geometría, añade una capa de efecto en Capas, selecciona Galaxy, elige agudos y ajusta opacidad y mezcla. Arrastra los bordes interiores para cambiar el ancho de los paneles.
 3. En Capas, T añade texto y el icono de imagen importa logotipos, vídeo o un modelo. SVG se limita a formas estáticas. Usa glTF 2.0 con recursos integrados. Las capas superiores se pintan al final. Para mover o editar una capa selecciónala primero.

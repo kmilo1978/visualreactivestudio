@@ -6,6 +6,7 @@ import { depth } from "./depth";
 import { fractal3d } from "./fractal3d";
 import { voyages } from "./voyages";
 import { fractr } from "./fractr";
+import { CameraPath, structureScale } from "./cameraPath";
 const inner = [
   ...cosmos,
   ...sanctuary,
@@ -31,6 +32,8 @@ export type Params = {
   cameraDistance?: number;
   cameraYaw?: number;
   cameraPitch?: number;
+  cameraSeed?: number;
+  pathOffset?: number;
   fogDensity?: number;
   lightPower?: number;
   color: string;
@@ -146,6 +149,7 @@ function target() {
   });
 }
 export class Gallery {
+  private cameraPaths = new Map<number, CameraPath>();
   private gpu = new T.WebGLRenderer({
     preserveDrawingBuffer: true,
     powerPreference: "high-performance",
@@ -172,6 +176,9 @@ export class Gallery {
     .then(() => window.dispatchEvent(new Event("vrs-restored")))
     .catch(() => false);
   private u = {
+    pathEye: { value: new T.Vector3(0, 0, 2.8) },
+    pathForward: { value: new T.Vector3(0, 0, -1) },
+    structureScale: { value: 1 },
     artwork: { value: null as T.Texture | null },
     cameraDistance: { value: 4 },
     cameraYaw: { value: 0 },
@@ -339,6 +346,22 @@ export class Gallery {
     u.cameraPitch.value = p.cameraPitch ?? 0;
     u.fogDensity.value = p.fogDensity ?? 1;
     u.lightPower.value = p.lightPower ?? 1;
+    if (id === "viaje-22") {
+      const seed = p.cameraSeed ?? 1234;
+      let path = this.cameraPaths.get(seed);
+      if (!path) {
+        if (this.cameraPaths.size >= 4)
+          this.cameraPaths.delete(this.cameraPaths.keys().next().value!);
+        path = new CameraPath(seed);
+        this.cameraPaths.set(seed, path);
+      }
+      const pathTime = timeSeconds * p.speed + (p.pathOffset ?? 0);
+      const camera = path.sample(pathTime);
+      u.t.value = Math.max(0, Math.min(3599.9, pathTime));
+      u.pathEye.value.fromArray(camera.position);
+      u.pathForward.value.fromArray(camera.look);
+      u.structureScale.value = structureScale(Math.max(0, pathTime), seed);
+    }
     let obj = this.cache.get(i);
     if (!obj) {
       obj = this.build(i);

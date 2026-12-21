@@ -1,6 +1,59 @@
-import { expect, it } from "vitest";
-import { Analyzer, analyze, quiet, smooth, tempo, interpolateFeatures } from "./analysis";
+import { expect, it, vi } from "vitest";
+import {
+  Analyzer,
+  analyze,
+  quiet,
+  smooth,
+  tempo,
+  interpolateFeatures,
+} from "./analysis";
 import { Sound, demoFile } from "./index";
+
+it("runs and pauses a silent clock without an audio file", () => {
+  let now = 0;
+  const gain = {
+    gain: { value: 0, setTargetAtTime() {} },
+    connect() {},
+    disconnect() {},
+  };
+  class FakeAudioContext {
+    get currentTime() {
+      return now;
+    }
+    destination = {};
+    createGain() {
+      return gain;
+    }
+    resume() {
+      return Promise.resolve();
+    }
+    close() {
+      return Promise.resolve();
+    }
+  }
+  vi.stubGlobal("AudioContext", FakeAudioContext);
+  try {
+    const sound = new Sound();
+    sound.setAutonomous(true);
+    expect(sound.duration).toBe(900);
+    sound.play();
+    now = 2.25;
+    expect(sound.playing).toBe(true);
+    expect(sound.time).toBeCloseTo(2.25);
+    expect(sound.frame(2.25).volume).toBe(0);
+    sound.pause();
+    now = 8;
+    expect(sound.playing).toBe(false);
+    expect(sound.time).toBeCloseTo(2.25);
+    sound.seek(4);
+    sound.play();
+    now = 9;
+    expect(sound.time).toBeCloseTo(5);
+    sound.dispose();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 it("interpolates audio frames continuously and clamps the endpoints", () => {
   const a = quiet();

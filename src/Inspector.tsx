@@ -156,10 +156,31 @@ export default function Inspector({
             scene?.category === "Exploración fractal 3D") && (
             <details open>
               <summary>Cámara y profundidad</summary>
+              {scene?.category === "Exploración fractal 3D" && (
+                <label>
+                  Semilla de recorrido
+                  <input
+                    aria-label="Semilla de recorrido"
+                    type="number"
+                    min="1"
+                    max="2147483647"
+                    key={l.cameraSeed}
+                    defaultValue={l.cameraSeed}
+                    onBlur={(e) => {
+                      const n = Number(e.target.value);
+                      const seed = Number.isFinite(n)
+                        ? Math.max(1, Math.min(2147483647, Math.round(n)))
+                        : 1234;
+                      e.target.value = String(seed);
+                      change({ cameraSeed: seed, pathOffset: 0 });
+                    }}
+                  />
+                </label>
+              )}
               {range(
                 "cameraDistance",
                 scene?.category === "Exploración fractal 3D"
-                  ? "Posición"
+                  ? "Perspectiva"
                   : "Distancia",
                 8,
                 1.5,
