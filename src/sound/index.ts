@@ -6,6 +6,7 @@ import {
   quiet,
   smooth,
   tempo,
+  interpolateFeatures,
   type Features,
 } from "./analysis";
 import { demoFile } from "./demo";
@@ -251,12 +252,14 @@ export class Sound {
       this.key = key;
       this.cache = [];
     }
-    const index = Math.min(Math.floor(time * fps), this.raw.length - 1);
-    while (this.cache.length <= index) {
+    const position = time * fps;
+    const index = Math.min(Math.floor(position), this.raw.length - 1);
+    const next = Math.min(index + 1, this.raw.length - 1);
+    while (this.cache.length <= next) {
       const i = this.cache.length;
       this.cache.push(smooth(this.raw[i], this.cache[i - 1] ?? quiet(), this));
     }
-    return this.cache[index];
+    return interpolateFeatures(this.cache[index], this.cache[next], position - index);
   }
   dispose() {
     this.stop();

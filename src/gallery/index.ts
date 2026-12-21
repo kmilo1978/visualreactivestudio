@@ -309,12 +309,10 @@ export class Gallery {
     u.c2.value.copy(color(p.color2));
     u.bg.value.copy(color(p.background));
     gpu.setClearColor(new T.Color(p.background));
-    u.b.value = (a.low * 0.32 + a.beat * 0.12) * p.intensity;
+    u.b.value = a.low * 0.16 * p.intensity;
     u.h.value = (a.high + 0.28 * a.volume) * p.intensity;
     u.m.value = a.mid * p.intensity;
-    const t = (u.t.value =
-      timeSeconds * p.speed +
-      (i === original.length + 18 ? 0 : 0.16 * u.m.value));
+    const t = (u.t.value = timeSeconds * p.speed);
     const fit =
       i >= original.length
         ? (1 + 0.22 * u.b.value) / (1 + u.b.value)

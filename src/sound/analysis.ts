@@ -17,6 +17,23 @@ export const quiet = () => ({
   high: 0,
 });
 export type Features = ReturnType<typeof quiet>;
+export function interpolateFeatures(a: Features, b: Features, weight: number): Features {
+  const t = Math.max(0, Math.min(1, weight));
+  const mix = (x: number, y: number) => x + (y - x) * t;
+  return {
+    rms: mix(a.rms, b.rms),
+    volume: mix(a.volume, b.volume),
+    bands: a.bands.map((value, i) => mix(value, b.bands[i] ?? value)),
+    centroid: mix(a.centroid, b.centroid),
+    flux: mix(a.flux, b.flux),
+    beat: mix(a.beat, b.beat),
+    low: mix(a.low, b.low),
+    mid: mix(a.mid, b.mid),
+    high: mix(a.high, b.high),
+    onset: a.onset,
+    silent: a.silent,
+  };
+}
 export type Dynamics = {
   attack: number;
   release: number;

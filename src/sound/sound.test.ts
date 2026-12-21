@@ -1,6 +1,15 @@
 import { expect, it } from "vitest";
-import { Analyzer, analyze, quiet, smooth, tempo } from "./analysis";
+import { Analyzer, analyze, quiet, smooth, tempo, interpolateFeatures } from "./analysis";
 import { Sound, demoFile } from "./index";
+
+it("interpolates audio frames continuously and clamps the endpoints", () => {
+  const a = quiet();
+  const b = { ...quiet(), low: 1, volume: 0.8, bands: [1, 0, 0, 0, 0, 0] };
+  expect(interpolateFeatures(a, b, 0.5).low).toBeCloseTo(0.5);
+  expect(interpolateFeatures(a, b, 0.5).bands[0]).toBeCloseTo(0.5);
+  expect(interpolateFeatures(a, b, -1).volume).toBe(0);
+  expect(interpolateFeatures(a, b, 2).volume).toBeCloseTo(0.8);
+});
 
 it("routes synthetic tones to all six bands, follows their onset and releases on silence", () => {
   const settings = new Sound();

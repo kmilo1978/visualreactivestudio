@@ -40,3 +40,9 @@ Se detectó que las escenas programadas podían ocultar la selección manual. La
 ## Recorridos inmersivos
 
 Se revisaron varios proyectos WebGL. Se descartó una primera adaptación de fórmulas por el grano y la estética. Se añadieron dos composiciones originales de profundidad aparente. Las 77 escenas se renderizaron con dos niveles de audio y produjeron imágenes distintas. Las 14 pruebas unitarias y el recorrido de interfaz y exportación WebM pasaron en Chrome. No se ha medido 4K ni se garantiza una tasa de cuadros concreta.
+
+## Corrección de continuidad
+
+El reloj visual ya no cambia de posición según los medios. Las muestras de audio de pistas se interpolan temporalmente y la pulsación de zoom se redujo. La reacción sigue dependiendo de intensidad y banda. Esto corrige una fuente de movimiento discontinuo, pero no garantiza una tasa de fotogramas determinada. Las pruebas no midieron el rendimiento de la GPU del usuario.
+
+En la biblioteca, varias escenas generan profundidad aparente mediante capas y shaders. Mandelbulbo profundo y algunos fractales de la categoría Fractales utilizan estimación de distancia tridimensional, pero el estudio todavía no implementa un recorrido libre completo por fractales como los de una herramienta de renderizado especializada. Se conservaron componentes de Phase Viz y se integró Butterchurn con un preset propio. La mayoría de los demás repositorios auditados se utilizaron como referencia y no se incorporó su código.
