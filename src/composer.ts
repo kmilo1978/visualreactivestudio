@@ -127,15 +127,8 @@ export class Composer {
       c.shadowBlur = l.glow * h * 0.03;
       c.shadowColor = l.color;
     }
-    if (l.saturation !== 1 || l.contrast !== 1 || l.exposure !== 1)
-      c.filter =
-        "saturate(" +
-        l.saturation +
-        ") contrast(" +
-        l.contrast +
-        ") brightness(" +
-        l.exposure +
-        ")";
+    if (l.saturation !== 1 || l.contrast !== 1 || l.exposure !== 1 || l.blur || l.chroma)
+      c.filter = `saturate(${l.saturation * (1 + (l.chroma || 0) * .35)}) contrast(${l.contrast}) brightness(${l.exposure})${l.blur ? ` blur(${l.blur * 5}px)` : ""}`;
     if (l.kind === "FX") {
       const r = 1 + l.pixel * 12;
       const src =
@@ -153,6 +146,24 @@ export class Composer {
       if (src) {
         c.imageSmoothingEnabled = !l.pixel;
         c.drawImage(src, -w / 2, -h / 2, w, h);
+        if (l.chroma) {
+          c.globalCompositeOperation = "screen";
+          c.globalAlpha *= l.chroma * .22;
+          c.filter = `hue-rotate(${l.chroma * 45}deg)`;
+          c.drawImage(src, -w / 2 + l.chroma * w * .012, -h / 2);
+        }
+        if (l.bloom) {
+          c.globalCompositeOperation = "screen";
+          c.globalAlpha *= l.bloom * .18;
+          c.filter = `blur(${l.bloom * 12}px)`;
+          c.drawImage(src, -w / 2, -h / 2, w, h);
+        }
+        if (l.scanlines) {
+          c.globalCompositeOperation = "multiply";
+          c.globalAlpha = l.scanlines * .18;
+          c.fillStyle = "rgba(10,8,30,.8)";
+          for (let y = -h / 2; y < h / 2; y += 4) c.fillRect(-w / 2, y, w, 1);
+        }
         if (l.shift) {
           c.globalCompositeOperation = "screen";
           c.globalAlpha *= 0.5;

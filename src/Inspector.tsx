@@ -308,6 +308,10 @@ export default function Inspector({
         {range("saturation", "Saturación")}
         {range("contrast", "Contraste")}
         {range("exposure", "Exposición")}
+        {fx && range("blur", "Desenfoque atmosférico", 1)}
+        {fx && range("chroma", "Aberración cromática", 1)}
+        {fx && range("bloom", "Bloom", 1)}
+        {fx && range("scanlines", "Líneas de escaneo", 1)}
         {range("vignette", "Viñeta", 1)}
         {range("grain", "Grano", 1)}
         {fx && !milk && range("pixel", "Pixelado", 1)}
