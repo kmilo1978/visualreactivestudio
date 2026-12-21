@@ -802,7 +802,16 @@ function Studio() {
               className={l.id === e.id && l.kind === "FX" ? "chosen" : ""}
             >
               <button title={e.description} onClick={() => select(e.id)}>
-                <img src={"./thumbs/" + e.id + ".webp"} />
+                <img
+                  src={"./thumbs/" + e.id + ".webp"}
+                  onError={(event) => {
+                    const image = event.currentTarget;
+                    if (!image.dataset.fallback) {
+                      image.dataset.fallback = "1";
+                      image.src = "./art/ojo.png";
+                    }
+                  }}
+                />
                 {e.name}
               </button>
               <button
