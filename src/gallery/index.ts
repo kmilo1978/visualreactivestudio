@@ -38,6 +38,9 @@ export type Params = {
   lightPower?: number;
   kaleido?: number;
   echo?: number;
+  kaleidoSegments?: number;
+  kaleidoDepth?: number;
+  kaleidoRotation?: number;
   color: string;
   color2: string;
   background: string;
@@ -183,6 +186,9 @@ export class Gallery {
     structureScale: { value: 1 },
     kaleido: { value: 0 },
     echo: { value: 0 },
+    kaleidoSegments: { value: 6 },
+    kaleidoDepth: { value: 0.5 },
+    kaleidoRotation: { value: 0 },
     artwork: { value: null as T.Texture | null },
     cameraDistance: { value: 4 },
     cameraYaw: { value: 0 },
@@ -352,6 +358,9 @@ export class Gallery {
     u.lightPower.value = p.lightPower ?? 1;
     u.kaleido.value = p.kaleido ?? 0;
     u.echo.value = p.echo ?? 0;
+    u.kaleidoSegments.value = p.kaleidoSegments ?? 6;
+    u.kaleidoDepth.value = p.kaleidoDepth ?? 0.5;
+    u.kaleidoRotation.value = p.kaleidoRotation ?? 0;
     if (id === "viaje-22") {
       const seed = p.cameraSeed ?? 1234;
       let path = this.cameraPaths.get(seed);

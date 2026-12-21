@@ -15,16 +15,22 @@ vec2 coord(){return rot(angle)*(gl_FragCoord.xy*2.-sizePx)/min(sizePx.x,sizePx.y
 export const finish =
   screen +
   `
-uniform float brightness,stars,kaleido,echo;
+uniform float brightness,stars,kaleido,echo,kaleidoSegments,kaleidoDepth,kaleidoRotation;
 void main(){
  vec2 uv=gl_FragCoord.xy/res;
  vec3 col=texture2D(src,uv).rgb;
  if(kaleido>.001){
-   vec2 p=(uv-.5)*vec2(res.x/res.y,1.);
-   float a=atan(p.y,p.x), sector=1.04719755;
+   vec2 aspect=vec2(res.x/res.y,1.), p=(uv-.5)*aspect;
+   float radius=length(p), a=atan(p.y,p.x)+kaleidoRotation;
+   float sector=6.2831853/kaleidoSegments;
    a=abs(mod(a+sector*.5,sector)-sector*.5);
-   vec2 q=vec2(cos(a),sin(a))*length(p)/vec2(res.x/res.y,1.)+.5;
-   col=mix(col,texture2D(src,q).rgb,kaleido);
+   // Two nested folds create a corridor-like kaleidoscope instead of a flat mirror.
+   float inner=fract(radius*(1.0+3.0*kaleidoDepth));
+   float folded=abs(inner*2.0-1.0);
+   vec2 q=vec2(cos(a),sin(a))*mix(radius,folded*.72,kaleidoDepth)/aspect+.5;
+   vec3 layer=texture2D(src,q).rgb;
+   vec3 depthLayer=texture2D(src,fract(q*.5+.25+vec2(folded*.08))).rgb;
+   col=mix(col,mix(layer,depthLayer,.35*kaleidoDepth),kaleido);
  }
  if(echo>.001){
    vec2 q=(uv-.5)*.94+.5;

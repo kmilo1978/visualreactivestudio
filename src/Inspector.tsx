@@ -303,6 +303,14 @@ export default function Inspector({
         {fx && !milk && range("pixel", "Pixelado", 1)}
         {fx && range("shift", "Desfase RGB", 1)}
         {fx && !milk && range("kaleido", "Caleidoscopio", 1)}
+        {fx && !milk && l.kaleido > 0 && <>
+          <label>Simetrías
+            <input type="range" aria-label="Simetrías caleidoscópicas" min="2" max="24" step="1" value={l.kaleidoSegments} onChange={(e) => change({ kaleidoSegments: e.target.valueAsNumber })} />
+            <output>{l.kaleidoSegments}</output>
+          </label>
+          {range("kaleidoDepth", "Profundidad caleidoscópica", 1)}
+          {range("kaleidoRotation", "Rotación caleidoscópica", 3.14, -3.14)}
+        </>}
         {fx && !milk && range("echo", "Eco espacial", 1)}
       </details>
     </fieldset>
