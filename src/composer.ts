@@ -4,7 +4,9 @@ import type { Sound, Features } from "./sound";
 import { Media } from "./media";
 import type { Layer, Project } from "./project";
 import type { Milk } from "./milk";
+import { applyModulation, Modulation } from "./modulation";
 export class Composer {
+  private modulation = new Modulation();
   gallery = new Gallery();
   media = new Media();
   milk?: Milk;
@@ -30,7 +32,10 @@ export class Composer {
     const keys = p.marks.filter((m) => m.value != null);
     const left = keys.filter((m) => m.t <= t).at(-1),
       right = keys.find((m) => m.t > t);
-    p.layers.forEach((l, i) => {
+    p.layers.forEach((original, i) => {
+      const l = original.kind === "FX" && original.id !== "milk" && original.modSource !== "off"
+        ? applyModulation(original, this.modulation.value(s, original, t, a, i))
+        : original;
       if (l.hidden) return;
       if (i !== first) {
         this.layer(c, l, t, a);

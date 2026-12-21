@@ -61,6 +61,8 @@ try {
       yaw = draw(1, { cameraYaw: 0.35 }),
       position = draw(1, { cameraDistance: 4 }),
       beat = draw(1, {}, { ...a, low: 0.9 }),
+      kaleido = draw(1, { kaleido: 1 }),
+      echo = draw(1, { echo: 1 }),
       ms = (performance.now() - start) / 6;
     const out = {
       adjacent: diff(base, next),
@@ -68,6 +70,8 @@ try {
       yaw: diff(base, yaw),
       position: diff(base, position),
       audio: diff(base, beat),
+      kaleido: diff(base, kaleido),
+      echo: diff(base, echo),
       ms,
     };
     g.dispose();
@@ -79,7 +83,9 @@ try {
     data.motion < 0.1 ||
     data.yaw < 0.1 ||
     data.position < 0.1 ||
-    data.audio < 0.1
+    data.audio < 0.1 ||
+    data.kaleido < 0.1 ||
+    data.echo < 0.1
   )
     throw Error(JSON.stringify(errors));
 } finally {

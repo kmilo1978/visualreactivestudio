@@ -197,6 +197,36 @@ export default function Inspector({
               {range("bassGain", "Graves", 3)}
               {range("midGain", "Medios", 3)}
               {range("trebleGain", "Agudos", 3)}
+              {!milk && <>
+                <label>Modulación
+                  <select aria-label="Fuente de modulación" value={l.modSource} onChange={(e) => change({ modSource: e.target.value as Layer["modSource"] })}>
+                    <option value="off">Desactivada</option>
+                    <option value="audio">Banda de audio</option>
+                    <option value="lfo">Oscilación lenta (LFO)</option>
+                  </select>
+                </label>
+                {l.modSource !== "off" && <>
+                  <label>Parámetro
+                    <select aria-label="Parámetro modulado" value={l.modTarget} onChange={(e) => change({ modTarget: e.target.value as Layer["modTarget"] })}>
+                      <option value="zoom">Zoom / perspectiva</option>
+                      <option value="light">Luz</option>
+                      <option value="rotation">Giro</option>
+                      <option value="color">Color</option>
+                      <option value="prism">Prisma</option>
+                    </select>
+                  </label>
+                  {l.modSource === "audio" ? <>
+                    <label>Banda de modulación
+                      <select aria-label="Banda de modulación" value={l.modBand} onChange={(e) => change({ modBand: Number(e.target.value) })}>
+                        {bands.map((band, i) => <option key={band} value={i - 1}>{band}</option>)}
+                      </select>
+                    </label>
+                    {range("modAttack", "Ataque (s)", 1, 0.01)}
+                    {range("modRelease", "Liberación (s)", 2, 0.01)}
+                  </> : range("modRate", "Frecuencia LFO (Hz)", 2, 0.01)}
+                  {range("modAmount", "Cantidad de modulación", 1)}
+                </>}
+              </>}
             </details>
           )}
         </>
@@ -272,6 +302,8 @@ export default function Inspector({
         {range("grain", "Grano", 1)}
         {fx && !milk && range("pixel", "Pixelado", 1)}
         {fx && range("shift", "Desfase RGB", 1)}
+        {fx && !milk && range("kaleido", "Caleidoscopio", 1)}
+        {fx && !milk && range("echo", "Eco espacial", 1)}
       </details>
     </fieldset>
   );

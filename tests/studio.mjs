@@ -37,6 +37,18 @@ try {
   await click("Viaje Mandelbox 3D");
   await p.getByLabel("Perspectiva", { exact: true }).fill("3");
   await p.getByLabel("Giro", { exact: true }).fill("0.3");
+  await p.getByText("Reacción a la música", { exact: true }).click();
+  await p.getByLabel("Fuente de modulación").selectOption("audio");
+  await p.getByLabel("Parámetro modulado").selectOption("color");
+  await p.getByLabel("Banda de modulación").selectOption("2");
+  await p.getByLabel("Ataque (s)").fill("0.2");
+  await p.getByLabel("Liberación (s)").fill("0.8");
+  await p.getByLabel("Fuente de modulación").selectOption("lfo");
+  await p.getByLabel("Frecuencia LFO (Hz)").fill("0.2");
+  await p.getByText("Postprocesamiento", { exact: true }).click();
+  await p.getByLabel("Caleidoscopio").fill("0.4");
+  await p.getByLabel("Eco espacial").fill("0.2");
+  await p.getByLabel("Fuente de modulación").selectOption("off");
   await click("Sin música");
   await p.getByText("Exploración sin música").waitFor();
   await click("Reproducir / pausa");

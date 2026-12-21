@@ -36,6 +36,8 @@ export type Params = {
   pathOffset?: number;
   fogDensity?: number;
   lightPower?: number;
+  kaleido?: number;
+  echo?: number;
   color: string;
   color2: string;
   background: string;
@@ -179,6 +181,8 @@ export class Gallery {
     pathEye: { value: new T.Vector3(0, 0, 2.8) },
     pathForward: { value: new T.Vector3(0, 0, -1) },
     structureScale: { value: 1 },
+    kaleido: { value: 0 },
+    echo: { value: 0 },
     artwork: { value: null as T.Texture | null },
     cameraDistance: { value: 4 },
     cameraYaw: { value: 0 },
@@ -346,6 +350,8 @@ export class Gallery {
     u.cameraPitch.value = p.cameraPitch ?? 0;
     u.fogDensity.value = p.fogDensity ?? 1;
     u.lightPower.value = p.lightPower ?? 1;
+    u.kaleido.value = p.kaleido ?? 0;
+    u.echo.value = p.echo ?? 0;
     if (id === "viaje-22") {
       const seed = p.cameraSeed ?? 1234;
       let path = this.cameraPaths.get(seed);

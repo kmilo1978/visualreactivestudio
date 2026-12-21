@@ -15,10 +15,21 @@ vec2 coord(){return rot(angle)*(gl_FragCoord.xy*2.-sizePx)/min(sizePx.x,sizePx.y
 export const finish =
   screen +
   `
-uniform float brightness,stars;
+uniform float brightness,stars,kaleido,echo;
 void main(){
  vec2 uv=gl_FragCoord.xy/res;
  vec3 col=texture2D(src,uv).rgb;
+ if(kaleido>.001){
+   vec2 p=(uv-.5)*vec2(res.x/res.y,1.);
+   float a=atan(p.y,p.x), sector=1.04719755;
+   a=abs(mod(a+sector*.5,sector)-sector*.5);
+   vec2 q=vec2(cos(a),sin(a))*length(p)/vec2(res.x/res.y,1.)+.5;
+   col=mix(col,texture2D(src,q).rgb,kaleido);
+ }
+ if(echo>.001){
+   vec2 q=(uv-.5)*.94+.5;
+   col=mix(col,texture2D(src,q).rgb,echo*.35);
+ }
  vec3 glow=vec3(0.);
  for(int i=1;i<=5;i++){
  float level=float(i);
