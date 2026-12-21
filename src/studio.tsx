@@ -39,6 +39,7 @@ import {
   SkipBack,
   SkipForward,
   X,
+  RotateCcw,
   Diamond,
   Radio,
 } from "lucide-react";
@@ -135,6 +136,11 @@ function Studio() {
     const onPrompt = (e: Event) => { e.preventDefault(); setInstallPrompt(e as BeforeInstallPromptEvent); };
     window.addEventListener("beforeinstallprompt", onPrompt);
     return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+  }, []);
+  useEffect(() => {
+    void prefs.get("fav").then((value) => {
+      if (Array.isArray(value)) F(value.filter((id): id is string => typeof id === "string"));
+    });
   }, []);
   const install = async () => {
     if (!installPrompt) return;
@@ -343,6 +349,25 @@ function Studio() {
   }
   function random() {
     select(effects[Math.floor(Math.random() * effects.length)].id);
+  }
+  function resetStudio() {
+    if (!confirm("¿Comenzar de cero? Se quitarán las capas y marcas del proyecto actual, pero no tus proyectos guardados.")) return;
+    history.length = 0;
+    future.length = 0;
+    set(initial());
+    I(0);
+    C("Todos");
+    Q("");
+    manualPreview.current = false;
+    M("Estudio restablecido");
+  }
+  function clearFavorites() {
+    if (!fav.length) return M("No hay favoritos para limpiar");
+    if (!confirm("¿Quitar todos los favoritos?")) return;
+    F([]);
+    void prefs.put([], "fav");
+    if (cat === "Favoritos") C("Todos");
+    M("Favoritos limpiados");
   }
   function play() {
     if (s.playing) s.pause();
@@ -668,6 +693,8 @@ function Studio() {
         <div className="resize" onPointerDown={panel("left")} />
         <div className="row">
           <h2 className="grow">Biblioteca</h2>
+          {icon("Comenzar de cero", <RotateCcw />, resetStudio)}
+          {icon("Limpiar favoritos", <Trash2 />, clearFavorites, false, !fav.length)}
           {icon("Aleatorio", <Shuffle />, random)}
           {icon(
             "Favoritos",
@@ -890,7 +917,16 @@ function Studio() {
             <>
               {tab === "Capas" && (
                 <>
-                  <h3>Composición · {p.layers.length}/8</h3>
+                  <div className="row">
+                    <h3 className="grow">Composición · {p.layers.length}/8</h3>
+                    {icon("Quitar capas desbloqueadas", <Trash2 />, () => {
+                      const kept = p.layers.filter((layer) => layer.locked);
+                      if (kept.length === p.layers.length) return M("Todas las capas están bloqueadas");
+                      if (!confirm("¿Quitar las capas desbloqueadas?")) return;
+                      edit({ layers: kept.length ? kept : [fresh()] });
+                      I(0);
+                    })}
+                  </div>
                   <button className="wide primary" onClick={media}><ImagePlus /> Subir imagen</button>
                   <div className="row">
                     <button
