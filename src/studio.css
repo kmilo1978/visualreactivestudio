@@ -76,6 +76,13 @@ button.active[aria-label]:not(.play, .primary, .grow) {
   background: #34294a;
   color: #c8abff;
 }
+.library-action {
+  padding: 6px 7px;
+  font-size: 10px;
+  color: #c8abff;
+  background: #252330;
+}
+.library-action svg { width: 14px; height: 14px; }
 .primary,
 .play {
   background: linear-gradient(110deg, #7645ee, #9464ff);

@@ -693,8 +693,12 @@ function Studio() {
         <div className="resize" onPointerDown={panel("left")} />
         <div className="row">
           <h2 className="grow">Biblioteca</h2>
-          {icon("Comenzar de cero", <RotateCcw />, resetStudio)}
-          {icon("Limpiar favoritos", <Trash2 />, clearFavorites, false, !fav.length)}
+          <button className="library-action" title="Comenzar de cero" onClick={resetStudio}>
+            <RotateCcw /> <span>Empezar</span>
+          </button>
+          <button className="library-action" title="Limpiar favoritos" onClick={clearFavorites} disabled={!fav.length}>
+            <Trash2 /> <span>Limpiar</span>
+          </button>
           {icon("Aleatorio", <Shuffle />, random)}
           {icon(
             "Favoritos",
