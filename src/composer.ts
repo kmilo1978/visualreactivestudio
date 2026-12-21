@@ -179,11 +179,21 @@ export class Composer {
         const src = this.media.render(l.asset!, t) as
           HTMLCanvasElement | HTMLVideoElement | HTMLImageElement | undefined;
         if (src) {
+          if (l.kind === "Imagen") {
+            const warp = l.imageWarp * (0.5 + amp * l.intensity);
+            c.filter = `hue-rotate(${l.imageHue + amp * 45}deg) saturate(${1 + warp * 1.5}) contrast(${1 + warp * .35})`;
+            if (warp > 0) c.translate(Math.sin(t * 1.7) * warp * w * .025, Math.cos(t * 1.3) * warp * h * .02);
+          }
           const x = "videoWidth" in src ? src.videoWidth : src.width,
             y = "videoHeight" in src ? src.videoHeight : src.height;
           const r = Math.min(w / x, h / y);
           if (Number.isFinite(r))
             c.drawImage(src, (-x * r) / 2, (-y * r) / 2, x * r, y * r);
+          if (l.kind === "Imagen" && l.imageEcho > 0) {
+            c.globalAlpha *= l.imageEcho * .35;
+            c.globalCompositeOperation = "screen";
+            c.drawImage(src, (-x * r) / 2 + Math.sin(t) * w * .012, (-y * r) / 2, x * r, y * r);
+          }
         }
       }
     }

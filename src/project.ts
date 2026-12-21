@@ -60,6 +60,10 @@ const layer = z
     shift: num,
     grain: num,
     exposure: num,
+    imageWarp: num.max(1).default(0),
+    imageEcho: unit.default(0),
+    imageKaleido: z.number().int().min(1).max(12).default(1),
+    imageHue: z.number().min(-180).max(180).default(0),
   })
   .refine(
     (l) => Boolean(l.asset) === ["Imagen", "Vídeo", "Modelo"].includes(l.kind),
@@ -118,6 +122,10 @@ export const fresh = (id = "torus-knot"): Layer => ({
   shift: 0,
   grain: 0,
   exposure: 1,
+  imageWarp: 0,
+  imageEcho: 0,
+  imageKaleido: 1,
+  imageHue: 0,
 });
 export const schema = z.object({
   version: z.literal(1),

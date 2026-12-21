@@ -288,6 +288,16 @@ export default function Inspector({
         <div className="vrs-colors">{swatch("color", "Color del halo")}</div>
       )}
       {!fx && range("glow", "Halo")}
+      {l.kind === "Imagen" && <details open>
+        <summary>Recrear imagen</summary>
+        {range("imageWarp", "Ondulación", 1)}
+        {range("imageEcho", "Eco", 1)}
+        <label>Simetría de imagen
+          <input type="range" aria-label="Simetría de imagen" min="1" max="12" step="1" value={l.imageKaleido} onChange={(e) => change({ imageKaleido: e.target.valueAsNumber })} />
+          <output>{l.imageKaleido}</output>
+        </label>
+        {range("imageHue", "Desfase de color", 180, -180)}
+      </details>}
       <details open={!fx}>
         <summary>Posición</summary>
         {range("x", "Horizontal", 1)}
