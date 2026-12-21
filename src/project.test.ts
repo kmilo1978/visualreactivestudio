@@ -11,7 +11,7 @@ it("rejects unknown shaders and invalid opacity", () => {
   expect(schema.safeParse(p).success).toBe(false);
 });
 it("uses even dimensions and unique ids", () => {
-  expect(new Set(effects.map((e) => e.id)).size).toBe(75);
+  expect(new Set(effects.map((e) => e.id)).size).toBe(77);
   expect(dims(initial(), 1080)).toEqual([1920, 1080]);
   expect(dims({ ...initial(), ratio: "9:16" }, 2160)).toEqual([2160, 3840]);
   expect(dims({ ...initial(), ratio: "4:5" }, 720)).toEqual([720, 900]);

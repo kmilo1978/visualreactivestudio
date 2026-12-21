@@ -54,3 +54,11 @@ Antes de redistribuir una nueva compilación, comprobar los módulos realmente e
 ## Arte psicodélico
 
 Las bases bosque.png y ojo.png se generaron con ImageGen para este proyecto y se distribuyen como imágenes locales. Los enlaces de Magnific y Google no se pudieron consultar directamente. No se incorporaron imágenes de esos sitios. El navegador no contacta con un servicio generativo. Los shaders de movimiento, luz y reacción son propios.
+
+## Referencias para exploración inmersiva
+
+Se revisó paulrobello/fractals en el commit 97e99295d84982bab0c4aad6e9a3593c4f8f0c4a. Su README indica MIT, pero la copia revisada no incluye archivo LICENSE. No se incorporaron archivos. El proyecto aporta ideas de control de calidad y exploración espacial.
+
+GAGANANAIR/Mandelbulb- en fb16658e97bea4bcc48c6e1b25cba20638161a22 incluye licencia MIT de Gagan A Nair. Se probaron adaptaciones experimentales, que se descartaron por su resultado visual. No se distribuye su código ni sus recursos.
+
+Fractal Voyager declara MIT y ofrece fractales 2D con audio y soporte WebGL2. Queda como referencia para análisis posterior. Umbral de luz y Santuario infinito son shaders originales del estudio.

@@ -4,7 +4,15 @@ import { cosmos } from "./cosmos";
 import { trance } from "./trance";
 import { depth } from "./depth";
 import { fractal3d } from "./fractal3d";
-const inner = [...cosmos, ...sanctuary, ...trance, ...depth, ...fractal3d];
+import { voyages } from "./voyages";
+const inner = [
+  ...cosmos,
+  ...sanctuary,
+  ...trance,
+  ...depth,
+  ...fractal3d,
+  ...voyages,
+];
 import * as T from "three";
 import { shape, meshVertex, meshFragment } from "./geometry";
 import { cloud, pointsVertex, pointsFragment } from "./particles";
@@ -105,11 +113,13 @@ export const journeys = inner.map(
     color2,
     id: "viaje-" + (index + 1),
     category:
-      index >= 18
-        ? "Motor fractal 3D"
-        : index >= 15
-          ? "Fractales profundos"
-          : ["Cosmos", "Santuarios", "Trance"][Math.floor(index / 5)],
+      index >= 19
+        ? "Viajes inmersivos"
+        : index >= 18
+          ? "Motor fractal 3D"
+          : index >= 15
+            ? "Fractales profundos"
+            : ["Cosmos", "Santuarios", "Trance"][Math.floor(index / 5)],
     engine: "GLSL",
     license: "Original",
     cost: "high",

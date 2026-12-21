@@ -33,6 +33,11 @@ try {
   await p.waitForTimeout(1200);
   await p.screenshot({ path: "studio-preview.png" });
   console.log("loaded");
+  await p.getByRole("button", { name: /^Viajes inmersivos/ }).click();
+  await click("Umbral de luz");
+  await p.getByRole("heading",{name:"Umbral de luz"}).waitFor();
+  await click("Santuario infinito");
+  await p.getByRole("heading",{name:"Santuario infinito"}).waitFor();
   await p.getByRole("button", { name: /^Motor fractal 3D/ }).click();
   await click("Mandelbulbo profundo");
   await p.getByLabel("Distancia", { exact: true }).fill("2");

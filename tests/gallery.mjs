@@ -78,7 +78,7 @@ try {
     gallery.dispose();
     return imgs;
   });
-  if (errors.length || new Set(images.map(([, img]) => img)).size !== 75)
+  if (errors.length || new Set(images.map(([, img]) => img)).size !== 77)
     throw Error("Gallery verification failed");
   await mkdir("public/thumbs", { recursive: true });
   if (process.env.CONTACT) {
@@ -94,7 +94,7 @@ try {
       "public/thumbs/" + id + ".webp",
       Buffer.from(data.split(",")[1], "base64"),
     );
-  console.log("75 distinct scenes rendered with two audio frames each");
+  console.log("77 distinct scenes rendered with two audio frames each");
 } finally {
   await browser?.close();
   await server.close();

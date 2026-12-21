@@ -36,3 +36,7 @@ Se añadió un Mandelbulbo con cámara orbital, estimación de distancia, sombra
 ## Corrección de selección y movimiento
 
 Se detectó que las escenas programadas podían ocultar la selección manual. La selección ahora tiene prioridad en la previsualización hasta desplazar el cursor, añadir un punto o activar Auto. Las marcas permanecen en el proyecto y la exportación sigue la secuencia guardada. Se redujo el coste del Mandelbulbo y se retiró la deformación brusca de medios. El render puede seguir siendo exigente según la GPU. Se comprobaron 14 pruebas y la selección de Mandelbrot y Julia con una marca presente en Chrome.
+
+## Recorridos inmersivos
+
+Se revisaron varios proyectos WebGL. Se descartó una primera adaptación de fórmulas por el grano y la estética. Se añadieron dos composiciones originales de profundidad aparente. Las 77 escenas se renderizaron con dos niveles de audio y produjeron imágenes distintas. Las 14 pruebas unitarias y el recorrido de interfaz y exportación WebM pasaron en Chrome. No se ha medido 4K ni se garantiza una tasa de cuadros concreta.

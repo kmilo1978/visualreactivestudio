@@ -75,3 +75,7 @@ En la categoría Motor fractal 3D, selecciona Mandelbulbo profundo. El panel Cá
 ## Selección manual y movimiento
 
 Al seleccionar un efecto durante una secuencia se muestra ese efecto de inmediato sin borrar los marcadores. Al desplazar la posición, activar Auto o añadir una escena, vuelve la previsualización de la secuencia. Mandelbulbo profundo usa una órbita y acercamiento más suave y cálculos de iluminación más ligeros. Los fractales originales se mantienen.
+
+## Viajes inmersivos
+
+La categoría Viajes inmersivos incorpora Umbral de luz y Santuario infinito, dos recorridos originales con portales, arcos luminosos y respuesta al audio. El movimiento se calcula con el tiempo de la pista. Son composiciones en capas de profundidad aparente, no navegación libre por un fractal tridimensional. El movimiento se detiene al pausar la pista.
