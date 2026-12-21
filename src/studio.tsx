@@ -572,8 +572,8 @@ function Studio() {
     let url: URL;
     try { url = new URL(raw); } catch { return M("Enlace no válido"); }
     const host = url.hostname.replace(/^www\./, "");
-    if (!["youtube.com", "youtu.be", "open.spotify.com"].includes(host))
-      return M("Solo se admiten enlaces de YouTube o Spotify");
+    if (!["youtube.com", "youtu.be", "open.spotify.com", "soundcloud.com"].includes(host))
+      return M("Solo se admiten enlaces de YouTube, Spotify o SoundCloud");
     const popup = window.open(url.toString(), "vrs-external-audio", "popup,width=980,height=620");
     if (!popup) return M("Permite ventanas emergentes para abrir el reproductor");
     M("Reproductor oficial abierto. Usa audio local o micrófono para la reacción visual.");
