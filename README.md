@@ -6,6 +6,23 @@ Editor audiovisual para navegador con render local. En Windows, con las dependen
 
 ## Instalación reproducible
 
+### Publicar con Docker
+
+Desde esta carpeta:
+
+```sh
+docker build -t visual-reactive-studio .
+docker run --rm -p 8080:80 visual-reactive-studio
+```
+
+Abre `http://localhost:8080`. El contenedor solo sirve el frontend; el render WebGL, el audio y la exportación ocurren en el navegador de cada visitante.
+
+### Publicar en Vercel
+
+Importa el repositorio `kmilo1978/visualreactivestudio` en Vercel y pulsa Deploy. `vercel.json` ya define `npm run build` y la carpeta `dist`. También puedes usar la CLI: `npx vercel --prod` desde esta carpeta.
+
+Kaggle no es apropiado como hosting permanente. Puedes clonar el repositorio en un notebook y ejecutar `npm ci` y `npm run build`, pero el servidor será temporal y el acceso público dependerá del proxy del notebook. Para una URL estable usa Vercel, Docker en un VPS o un servicio estático.
+
 Probado con Node 24.14.0 y npm 11.9.0. En PowerShell abre una terminal en esta carpeta y ejecuta los comandos por separado. Si la política de PowerShell bloquea npm, usa npm.cmd.
 
 ```sh
