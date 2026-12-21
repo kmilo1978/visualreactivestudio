@@ -3,7 +3,8 @@ import { sanctuary } from "./sanctuary";
 import { cosmos } from "./cosmos";
 import { trance } from "./trance";
 import { depth } from "./depth";
-const inner = [...cosmos, ...sanctuary, ...trance, ...depth];
+import { fractal3d } from "./fractal3d";
+const inner = [...cosmos, ...sanctuary, ...trance, ...depth, ...fractal3d];
 import * as T from "three";
 import { shape, meshVertex, meshFragment } from "./geometry";
 import { cloud, pointsVertex, pointsFragment } from "./particles";
@@ -17,6 +18,11 @@ export type Params = {
   rotation: number;
   complexity: number;
   brightness: number;
+  cameraDistance?: number;
+  cameraYaw?: number;
+  cameraPitch?: number;
+  fogDensity?: number;
+  lightPower?: number;
   color: string;
   color2: string;
   background: string;
@@ -99,9 +105,11 @@ export const journeys = inner.map(
     color2,
     id: "viaje-" + (index + 1),
     category:
-      index >= 15
-        ? "Fractales profundos"
-        : ["Cosmos", "Santuarios", "Trance"][Math.floor(index / 5)],
+      index >= 18
+        ? "Motor fractal 3D"
+        : index >= 15
+          ? "Fractales profundos"
+          : ["Cosmos", "Santuarios", "Trance"][Math.floor(index / 5)],
     engine: "GLSL",
     license: "Original",
     cost: "high",
@@ -151,6 +159,11 @@ export class Gallery {
     .catch(() => false);
   private u = {
     artwork: { value: null as T.Texture | null },
+    cameraDistance: { value: 4 },
+    cameraYaw: { value: 0 },
+    cameraPitch: { value: 0 },
+    fogDensity: { value: 1 },
+    lightPower: { value: 1 },
     c1: { value: new T.Color() },
     c2: { value: new T.Color() },
     bg: { value: new T.Color() },
@@ -307,6 +320,11 @@ export class Gallery {
     u.k.value = p.complexity;
     u.stars.value = Number(meshes(i) || dots(i));
     u.brightness.value = p.brightness;
+    u.cameraDistance.value = p.cameraDistance ?? 4;
+    u.cameraYaw.value = p.cameraYaw ?? 0;
+    u.cameraPitch.value = p.cameraPitch ?? 0;
+    u.fogDensity.value = p.fogDensity ?? 1;
+    u.lightPower.value = p.lightPower ?? 1;
     let obj = this.cache.get(i);
     if (!obj) {
       obj = this.build(i);

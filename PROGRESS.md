@@ -28,3 +28,7 @@ Siete categorías, búsqueda por texto descriptivo y dos ilustraciones locales r
 ## Escenas profundas
 
 Se añadieron 18 escenas hasta un total de 74 y siete transiciones adicionales. Los 74 efectos generaron imágenes distintas con dos señales de prueba. Se verificaron los 13 tipos de transición distintos al corte en Chrome, incluidas sus imágenes intermedias. La compilación, 14 pruebas unitarias y el recorrido de interfaz y exportación WebM pasaron. El tiempo de transición se guarda por escena. Las transiciones con Orbit Loom usan mezcla básica.
+
+## Primera versión del motor fractal 3D
+
+Se añadió un Mandelbulbo con cámara orbital, estimación de distancia, sombras, oclusión, niebla, reacción al audio y controles serializables. La galería verificó 75 escenas con dos niveles de audio. La prueba específica comprobó cambios de píxeles al ajustar cámara, niebla y luz. El editor se probó con Chrome, incluido el cambio de controles, guardado y exportación WebM de su recorrido general. No se ha validado exportación larga ni rendimiento 4K de esta escena. La navegación interior y las familias adicionales quedan pendientes.

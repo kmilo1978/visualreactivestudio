@@ -33,6 +33,10 @@ try {
   await p.waitForTimeout(1200);
   await p.screenshot({ path: "studio-preview.png" });
   console.log("loaded");
+  await p.getByRole("button", { name: /^Motor fractal 3D/ }).click();
+  await click("Mandelbulbo profundo");
+  await p.getByLabel("Distancia", { exact: true }).fill("2");
+  await p.getByLabel("Niebla", { exact: true }).fill("1.2");
   await p.getByRole("button", { name: /^Arte psicodélico/ }).click();
   assert.equal(await p.locator("article").count(), 2);
   await click("Ojo solar");

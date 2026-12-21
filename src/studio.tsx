@@ -638,6 +638,7 @@ function Studio() {
         <div className="categories" role="group" aria-label="Categorías">
           {[
             "Todos",
+            "Motor fractal 3D",
             "Fractales profundos",
             "Cosmos",
             "Santuarios",

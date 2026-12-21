@@ -67,3 +67,7 @@ Arte psicodélico incluye Bosque astral y Ojo solar. Los graves impulsan la esca
 ## Escenas profundas y transiciones
 
 Las categorías Cosmos, Santuarios, Trance y Fractales profundos contienen 18 escenas nuevas. Para programar una transición, selecciona un efecto y pulsa Escena en el punto deseado de la línea de tiempo. Elige el tipo y la duración en segundos antes de añadir el punto. La transición mezcla ambas escenas al reproducir y exportar. Orbit Loom usa una mezcla básica cuando participa en una transición.
+
+## Motor fractal 3D
+
+En la categoría Motor fractal 3D, selecciona Mandelbulbo profundo. El panel Cámara y profundidad ajusta distancia, giro, elevación, niebla e iluminación. Las bandas de audio influyen en la forma y la luz. La cámara orbita alrededor del sólido y los ajustes se guardan con el proyecto. Las sombras y la oclusión aumentan la carga gráfica.
