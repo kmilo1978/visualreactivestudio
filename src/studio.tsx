@@ -127,7 +127,8 @@ function Studio() {
     cursor = useRef<HTMLDivElement>(null),
     clock = useRef<HTMLSpanElement>(null),
     stats = useRef<HTMLSpanElement>(null),
-    info = useRef<HTMLSpanElement>(null);
+    info = useRef<HTMLSpanElement>(null),
+    manualPreview = useRef(false);
   const index = Math.min(idx, p.layers.length - 1),
     l = p.layers[index],
     refresh = () => tick((x) => x + 1);
@@ -290,6 +291,7 @@ function Studio() {
     }
   }, [msg]);
   function select(id: string) {
+    manualPreview.current = true;
     if (live) {
       const fx = p.layers.findIndex((v) => v.kind === "FX");
       if (fx >= 0 && !p.layers[fx].locked) {
@@ -305,6 +307,17 @@ function Studio() {
       return;
     }
     const e = effects.find((v) => v.id === id);
+    if (p.auto) {
+      edit({
+        auto: false,
+        layers: p.layers.map((v, i) =>
+          i === index
+            ? { ...v, id, ...(e ? { color: e.color, color2: e.color2 } : {}) }
+            : v,
+        ),
+      });
+      return;
+    }
     change({ id, ...(e ? { color: e.color, color2: e.color2 } : {}) }, false);
   }
   function random() {
@@ -401,7 +414,14 @@ function Studio() {
         }
         let a;
         try {
-          a = engine.draw(c, t, live && !p.auto ? { ...p, marks: [] } : p, s);
+          a = engine.draw(
+            c,
+            t,
+            (live && !p.auto) || manualPreview.current
+              ? { ...p, marks: [] }
+              : p,
+            s,
+          );
         } catch (err) {
           error(err);
           return;
@@ -502,6 +522,7 @@ function Studio() {
     );
   }
   function mark(mode: number) {
+    manualPreview.current = false;
     if (p.marks.length >= 500) return M("Máximo de 500 puntos");
     const beat = 60 / (s.bpm || 120),
       t = snap ? Math.round(s.time / beat) * beat : s.time;
@@ -548,10 +569,12 @@ function Studio() {
     M("Proyecto guardado en este navegador");
   };
   const toggle = () => {
+    manualPreview.current = false;
     const a = !p.auto;
     edit({ auto: a });
   };
   const scrub = (t: number) => {
+    manualPreview.current = false;
     s.seek(t);
     refresh();
   };

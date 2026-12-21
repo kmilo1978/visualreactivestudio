@@ -32,3 +32,7 @@ Se añadieron 18 escenas hasta un total de 74 y siete transiciones adicionales. 
 ## Primera versión del motor fractal 3D
 
 Se añadió un Mandelbulbo con cámara orbital, estimación de distancia, sombras, oclusión, niebla, reacción al audio y controles serializables. La galería verificó 75 escenas con dos niveles de audio. La prueba específica comprobó cambios de píxeles al ajustar cámara, niebla y luz. El editor se probó con Chrome, incluido el cambio de controles, guardado y exportación WebM de su recorrido general. No se ha validado exportación larga ni rendimiento 4K de esta escena. La navegación interior y las familias adicionales quedan pendientes.
+
+## Corrección de selección y movimiento
+
+Se detectó que las escenas programadas podían ocultar la selección manual. La selección ahora tiene prioridad en la previsualización hasta desplazar el cursor, añadir un punto o activar Auto. Las marcas permanecen en el proyecto y la exportación sigue la secuencia guardada. Se redujo el coste del Mandelbulbo y se retiró la deformación brusca de medios. El render puede seguir siendo exigente según la GPU. Se comprobaron 14 pruebas y la selección de Mandelbrot y Julia con una marca presente en Chrome.

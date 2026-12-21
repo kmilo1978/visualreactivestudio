@@ -71,3 +71,7 @@ Las categorías Cosmos, Santuarios, Trance y Fractales profundos contienen 18 es
 ## Motor fractal 3D
 
 En la categoría Motor fractal 3D, selecciona Mandelbulbo profundo. El panel Cámara y profundidad ajusta distancia, giro, elevación, niebla e iluminación. Las bandas de audio influyen en la forma y la luz. La cámara orbita alrededor del sólido y los ajustes se guardan con el proyecto. Las sombras y la oclusión aumentan la carga gráfica.
+
+## Selección manual y movimiento
+
+Al seleccionar un efecto durante una secuencia se muestra ese efecto de inmediato sin borrar los marcadores. Al desplazar la posición, activar Auto o añadir una escena, vuelve la previsualización de la secuencia. Mandelbulbo profundo usa una órbita y acercamiento más suave y cálculos de iluminación más ligeros. Los fractales originales se mantienen.

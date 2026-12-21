@@ -53,6 +53,14 @@ try {
   await p.getByLabel("Velocidad").fill("1.5");
   await click("Escena");
   assert.equal(await p.locator(".mark").count(), 1);
+  await click("Mandelbrot");
+  await p.getByRole("heading",{name:"Mandelbrot",exact:true}).waitFor();
+  await p.waitForTimeout(300);
+  const visualA=await p.locator(".screen canvas").evaluate(c=>c.toDataURL());
+  await click("Julia Set");
+  await p.waitForTimeout(300);
+  const visualB=await p.locator(".screen canvas").evaluate(c=>c.toDataURL());
+  assert.notEqual(visualA,visualB,"manual selection must change render even with timeline markers");
   await click("Capas");
   const logo = p.waitForEvent("filechooser");
   await click("Imagen, vídeo o modelo");
