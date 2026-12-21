@@ -64,6 +64,7 @@ import Output from "./Output";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "./studio.css";
+type BeforeInstallPromptEvent = Event & { prompt: () => Promise<void> };
 const s = new Sound(),
   engine = new Composer();
 const title = (id: string) =>
@@ -117,6 +118,7 @@ function Studio() {
     [list, L] = useState<string[]>([]),
     [quality, U] = useState(540),
     [live, V] = useState(false),
+    [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null),
     [transition, B] =
       useState<Project["marks"][number]["transition"]>("Fundido"),
     [snap, N] = useState(false),
@@ -129,6 +131,16 @@ function Studio() {
     stats = useRef<HTMLSpanElement>(null),
     info = useRef<HTMLSpanElement>(null),
     manualPreview = useRef(false);
+  useEffect(() => {
+    const onPrompt = (e: Event) => { e.preventDefault(); setInstallPrompt(e as BeforeInstallPromptEvent); };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+  }, []);
+  const install = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    setInstallPrompt(null);
+  };
   const index = Math.min(idx, p.layers.length - 1),
     l = p.layers[index],
     refresh = () => tick((x) => x + 1);
@@ -631,6 +643,7 @@ function Studio() {
           Importar audio
         </button>
         {icon("Configuración", <Settings2 />, () => D("Configuración"))}
+        {installPrompt && <button onClick={install} title="Instalar Visual Reactive Studio">Instalar app</button>}
         <button onClick={() => V(true)}>
           <Radio />
           Modo VJ
