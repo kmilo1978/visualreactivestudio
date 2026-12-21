@@ -6,6 +6,7 @@ import { depth } from "./depth";
 import { fractal3d } from "./fractal3d";
 import { voyages } from "./voyages";
 import { fractr } from "./fractr";
+import { advanced } from "./advanced";
 import { CameraPath, structureScale } from "./cameraPath";
 const inner = [
   ...cosmos,
@@ -15,6 +16,7 @@ const inner = [
   ...fractal3d,
   ...voyages,
   ...fractr,
+  ...advanced,
 ];
 import * as T from "three";
 import { shape, meshVertex, meshFragment } from "./geometry";
