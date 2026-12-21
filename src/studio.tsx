@@ -519,7 +519,7 @@ function Studio() {
     });
   }
   function audio() {
-    pick("audio/*,.mp3,.flac,.aac,.ogg,.wav,.m4a", importSong);
+    pick("audio/*,.mp3,.flac,.aac,.ogg,.wav,.m4a,.opus,.webm,.aiff,.aif,.caf", importSong);
   }
   function media() {
     pick(".png,.jpg,.jpeg,.webp,.svg,.mp4,.webm,.glb,.gltf", (f) =>
@@ -838,6 +838,7 @@ function Studio() {
                 <Music2 />
                 Importar pista
               </button>
+              <p className="hint">Formatos: MP3, WAV, FLAC, AAC, OGG, M4A, Opus, WebM, AIFF y CAF. La compatibilidad final depende del navegador.</p>
               <div className="row group">
                 <button onClick={() => task(() => s.live(false))}>
                   <Mic />

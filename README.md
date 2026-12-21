@@ -46,6 +46,8 @@ Para explorar sin pista, selecciona **Sin música** y pulsa reproducir. El reloj
 
 En **Ajustes → Reacción a la música**, activa «Banda de audio» para modular un parámetro por capa: zoom, luz, giro, color o prisma. Selecciona la banda y ajusta ataque, liberación y cantidad. «Oscilación lenta (LFO)» funciona también sin música y tiene frecuencia regulable. La modulación está desactivada en proyectos anteriores hasta que la actives. En **Postprocesamiento** puedes ajustar caleidoscopio, desfase RGB (prisma) y eco espacial; este último mezcla una copia ampliada del fotograma actual, no es una estela temporal. El análisis global de audio y la modulación individual se aplican consecutivamente.
 
+El cargador acepta MP3, WAV, FLAC, AAC, OGG, M4A, Opus, WebM, AIFF y CAF. La decodificación depende de los códecs disponibles en Chrome o Edge; si un archivo no abre, conviértelo a WAV o MP3 desde el navegador o usa la demo integrada.
+
 El recorrido se aproxima a la superficie mediante un estimador de distancia: no garantiza atravesar cavidades conectadas ni detección exacta de colisiones. El desplazamiento y las variaciones de escala son deliberadamente graduales. El rendimiento y la fluidez dependen del dispositivo, la resolución y las capas activas; conviene probar un fragmento antes de una exportación larga.
 
 1. Pulsa espacio o el botón de reproducción. El nombre de la pista abre el selector de archivos. En Audio puedes volver a la demo, activar el micrófono o compartir una pestaña con sonido. Detener libera la captura. La compatibilidad con AAC, FLAC y el sonido del sistema depende del navegador.
