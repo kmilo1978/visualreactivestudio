@@ -30,6 +30,7 @@ const categories = [
   "Materiales",
   "Psicodélicos",
   "Inmersivas",
+  "Arte psicodélico",
 ];
 const names = [
   "Torus Knot|Glass Torus|Hilbert Curve|Fibonacci Sphere|Sacred Geometry|Morphing Icosahedron|Möbius Strip|Lissajous 3D|Superformula|Parametric Spiral",
@@ -38,6 +39,7 @@ const names = [
   "Liquid Metal|Iridescent Glass|Lava Flow|Plasma|Neon Tubes|Holographic Surface|Aurora Borealis|Energy Field|Reaction Diffusion|Fluid Simulation",
   "Infinite Tunnel|Kaleidoscope|Mirror Dimension|Psychedelic Spiral|Hypnotic Waves|Chromatic Distortion|Glitch|Feedback Loop|Rainbow Portal|Cosmic Dimension",
   "Prism Cathedral|Opal Bloom|Orbital Foundry|Crystal Circuit",
+  "Bosque astral|Ojo solar",
 ];
 const notes = [
   "Nudo de filamentos de luz|Anillo de reflejos especulares|Trayectoria cúbica continua|Puntos sobre una esfera áurea|Roseta de doce arcos|Poliedro elástico|Cinta de una cara|Órbita armónica|Superficie floral|Hélice de radio creciente",
@@ -46,6 +48,7 @@ const notes = [
   "Reflejos sobre líquido|Burbuja de interferencias|Gotas incandescentes|Ondas superpuestas|Cables luminosos|Barrido de líneas|Cortinas de luz|Órbitas vibrantes|Difusión de Gray–Scott|Advección de tinta",
   "Rejilla en fuga|Mosaico plegado|Reflejos en cuadrantes|Espiral logarítmica|Anillos de fase|Desfase de canales|Saltos de barrido|Ecos de imagen rotados|Halo de espectro continuo|Inversiones estelares",
   "Vuelo entre arcos de filigrana|Pétalos de película iridiscente|Anillos de metal por raymarching|Circuito prismático recursivo",
+  "Hongos luminosos y esporas de luz|Mandala fractal con iris y órbitas solares",
 ];
 const meshes = (i: number) => i < 10;
 const dots = (i: number) => i >= 20 && i < 30;
@@ -104,7 +107,20 @@ export class Gallery {
   ];
   private plane = new T.PlaneGeometry(2, 2);
   private points = cloud();
+  private pictures: T.Texture[] = [];
+  readonly ready = Promise.all(
+    ["bosque", "ojo"].map(async (name, index) => {
+      const pic = await new T.TextureLoader().loadAsync(
+        "./art/" + name + ".png",
+      );
+      pic.wrapS = pic.wrapT = T.MirroredRepeatWrapping;
+      this.pictures[index] = pic;
+    }),
+  )
+    .then(() => window.dispatchEvent(new Event("vrs-restored")))
+    .catch(() => false);
   private u = {
+    artwork: { value: null as T.Texture | null },
     c1: { value: new T.Color() },
     c2: { value: new T.Color() },
     bg: { value: new T.Color() },
@@ -198,6 +214,10 @@ export class Gallery {
     if (canvas.width !== width || canvas.height !== height)
       gpu.setSize(width, height, false);
     this.buffer.setSize(width, height);
+    if (i >= 54) {
+      u.artwork.value = this.pictures[i - 54] ?? null;
+      if (!u.artwork.value) throw Error("Cargando ilustración…");
+    }
     u.res.value.set(width, height);
     u.sizePx.value.copy(u.res.value);
     u.c1.value.copy(color(p.color));
@@ -277,6 +297,7 @@ export class Gallery {
       o.material.dispose();
       if (meshes(i)) o.geometry.dispose();
     });
+    this.pictures.forEach((pic) => pic.dispose());
     this.cache.clear();
     this.post.material.dispose();
     this.plane.dispose();

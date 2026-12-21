@@ -519,12 +519,26 @@ function Studio() {
       ].sort((a, b) => a.t - b.t),
     });
   }
-  const visible = [...effects.slice(50), ...effects.slice(0, 50)].filter(
+  const visible = [
+    ...effects.slice(54),
+    ...effects.slice(50, 54),
+    ...effects.slice(0, 50),
+  ].filter(
     (e) =>
       (cat === "Todos" ||
         cat === e.category ||
         (cat === "Favoritos" && fav.includes(e.id))) &&
-      e.name.toLowerCase().includes(q.toLowerCase()),
+      [e.name, e.category, e.description]
+        .join(" ")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .includes(
+          q
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase(),
+        ),
   );
   const save = async () => {
     await projects.put(snapshot());
@@ -618,37 +632,36 @@ function Studio() {
             onChange={(e) => Q(e.target.value)}
           />
         </label>
-        <select
-          aria-label="Categoría"
-          value={cat}
-          onChange={(e) => C(e.target.value)}
-        >
+        <div className="categories" role="group" aria-label="Categorías">
           {[
             "Todos",
-            ...new Set(effects.map((e) => e.category)),
-            "Favoritos",
-          ].map((v) => (
-            <option key={v} value={v}>
-              {v === "Todos" ? "Todos los efectos" : v} ·{" "}
-              {v === "Todos"
-                ? effects.length
-                : v === "Favoritos"
-                  ? fav.length
-                  : effects.filter((x) => x.category === v).length}
-            </option>
-          ))}
-        </select>
-        <button
-          className={"spotlight " + (cat === "Inmersivas" ? "active" : "")}
-          onClick={() => {
-            C(cat === "Inmersivas" ? "Todos" : "Inmersivas");
-            Q("");
-          }}
-        >
-          <AudioLines />
-          Inmersivas <b>4 nuevas</b>
-        </button>
-        <div className="cards">
+            "Arte psicodélico",
+            "Inmersivas",
+            "Fractales",
+            "Psicodélicos",
+            "Geometría 3D",
+            "Partículas",
+            "Materiales",
+          ].map((name) => {
+            const members = effects.filter((e) => e.category === name);
+            return (
+              <button
+                key={name}
+                aria-pressed={cat === name}
+                onClick={() => {
+                  C(name);
+                  Q("");
+                }}
+              >
+                <span>{name}</span>
+                <small>
+                  {name === "Todos" ? effects.length : members.length}
+                </small>
+              </button>
+            );
+          })}
+        </div>{" "}
+        <div className="cards" key={cat}>
           {visible.map((e) => (
             <article
               key={e.id}

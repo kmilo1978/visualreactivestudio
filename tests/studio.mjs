@@ -33,6 +33,16 @@ try {
   await p.waitForTimeout(1200);
   await p.screenshot({ path: "studio-preview.png" });
   console.log("loaded");
+  await p.getByRole("button", { name: /^Arte psicodélico/ }).click();
+  assert.equal(await p.locator("article").count(), 2);
+  await click("Ojo solar");
+  await click("Bosque astral");
+  await p.getByRole("heading", { name: "Bosque astral" }).waitFor();
+  await p.getByRole("button", { name: /^Todos/ }).click();
+  await p.getByPlaceholder("Buscar efectos…").fill("hongos");
+  assert.equal(await p.locator("article").count(), 1);
+  await p.getByPlaceholder("Buscar efectos…").fill("");
+  console.log("Art filters OK");
   await click("Prism Cathedral");
   await p.getByLabel("Graves", { exact: true }).fill("1.6");
   await click("Glass Torus");
@@ -134,15 +144,13 @@ try {
         true,
       );
     dt.items.add(new File([wav], "Drop Test.wav", { type: "audio/wav" }));
-    document
-      .querySelector(".screen")
-      .dispatchEvent(
-        new DragEvent("drop", {
-          bubbles: true,
-          cancelable: true,
-          dataTransfer: dt,
-        }),
-      );
+    document.querySelector(".screen").dispatchEvent(
+      new DragEvent("drop", {
+        bubbles: true,
+        cancelable: true,
+        dataTransfer: dt,
+      }),
+    );
   });
   await p.getByText("Drop Test.wav").waitFor();
   console.log("WAV selector + drop OK");

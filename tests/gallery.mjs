@@ -34,6 +34,7 @@ try {
   const images = await page.evaluate(async () => {
     const { effects, Gallery } = await import("/src/gallery/index.ts");
     const gallery = new Gallery();
+    await gallery.ready;
     const imgs = [];
     for (const effect of effects) {
       const p = {
@@ -77,7 +78,7 @@ try {
     gallery.dispose();
     return imgs;
   });
-  if (errors.length || new Set(images.map(([, img]) => img)).size !== 54)
+  if (errors.length || new Set(images.map(([, img]) => img)).size !== 56)
     throw Error("Gallery verification failed");
   await mkdir("public/thumbs", { recursive: true });
   if (process.env.CONTACT) {
@@ -93,7 +94,7 @@ try {
       "public/thumbs/" + id + ".webp",
       Buffer.from(data.split(",")[1], "base64"),
     );
-  console.log("54 distinct scenes rendered with two audio frames each");
+  console.log("56 distinct scenes rendered with two audio frames each");
 } finally {
   await browser?.close();
   await server.close();

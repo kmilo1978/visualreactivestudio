@@ -57,3 +57,9 @@ Consulta [arquitectura](ARCHITECTURE.md), [avance, pruebas y límites](PROGRESS.
 El filtro Inmersivas reúne Prism Cathedral, Opal Bloom, Orbital Foundry y Crystal Circuit. Son cuatro shaders originales. Usa Subir música debajo del lienzo o arrastra un archivo de audio al centro. Se analiza localmente, se inicia la reproducción y se eliminan las marcas de la pista anterior. Guarda una copia del proyecto antes de cambiar la canción si quieres conservar su secuencia.
 
 En Ajustes abre Reacción a la música. Con Todas las bandas, Graves modula la expansión, Medios afecta la fase del movimiento y Agudos controla los destellos. Cada control admite un multiplicador entre 0 y 3. Los cuatro archivos de presets/ se cargan con Proyectos → Importar. Para conservar tu música entre sesiones usa el mismo origen local y exporta también el ZIP.
+
+## Biblioteca de 56 escenas
+
+Elige una de las siete categorías visibles. Todos restablece el filtro y el corazón muestra los favoritos. El buscador consulta también las descripciones. Prueba «hongos» o «mandala» en Todos.
+
+Arte psicodélico incluye Bosque astral y Ojo solar. Los graves impulsan la escala, los medios alteran el movimiento y los agudos encienden esporas o reflejos. Usa Complejidad para ajustar la densidad de esporas o la luminosidad de las órbitas. Las dos imágenes de base están incluidas en public/art y se procesan mediante shaders locales.

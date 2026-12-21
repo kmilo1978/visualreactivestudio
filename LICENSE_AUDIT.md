@@ -50,3 +50,7 @@ Versiones resueltas en el [lockfile original](https://github.com/7g3n/phase-viz/
 El lockfile original contiene 153 entradas de paquetes sin marca dev. Se contaron 135 MIT, cinco Apache-2.0, cinco ISC, cuatro BSD-3-Clause y una de cada licencia Zlib, OFL, GPL y sin dato. Para esta última, webgl-constants 1.1.1, se verificó LICENSE local MIT de Tim van Scherpenzeel (2019). Las licencias permisivas citadas admiten uso comercial. Conservar avisos, textos de licencia y, donde proceda, NOTICE e identificación de cambios. No sugerir respaldo de los autores.
 
 Antes de redistribuir una nueva compilación, comprobar los módulos realmente empaquetados y sus avisos, incluidos transitivos. El wrapper MIT de FFmpeg no cubre el binario. Si se reintroduce el núcleo revisar [las condiciones de la compilación](https://www.ffmpeg.org/legal.html), sus códecs, las obligaciones de fuentes y posibles patentes por territorio. Para medios del usuario, comprobar derechos sobre música e imágenes antes de publicar el vídeo.
+
+## Arte psicodélico
+
+Las bases bosque.png y ojo.png se generaron con ImageGen para este proyecto y se distribuyen como imágenes locales. Los enlaces de Magnific y Google no se pudieron consultar directamente. No se incorporaron imágenes de esos sitios. El navegador no contacta con un servicio generativo. Los shaders de movimiento, luz y reacción son propios.

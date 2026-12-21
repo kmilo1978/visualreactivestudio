@@ -1,3 +1,4 @@
+import { art } from "./art";
 import { immersive } from "./immersive";
 const fractals = [
   `vec3 z=p;float dr=1.;float r=0.;
@@ -116,6 +117,7 @@ const plane = [
  return col;`,
 ];
 export function field(n: number) {
+  if (n >= 54) return art(n);
   if (n >= 50) return immersive(n - 50);
   const i = n < 20 ? n - 10 : n - 20;
   return `

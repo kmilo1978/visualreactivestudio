@@ -20,3 +20,7 @@
 ## Ampliación a 54 efectos
 
 Añadidas cuatro escenas GLSL originales en la categoría Inmersivas, cuatro presets JSON validados, tres ganancias musicales independientes por capa FX y arrastre de audio al lienzo. La prueba de galería comprobó 54 imágenes distintas y respuesta de cada una a cambios en los datos de audio. El nuevo build pasó las 14 pruebas unitarias y el recorrido Playwright en producción, incluida la selección de Prism Cathedral, ajuste de graves y carga WAV tanto por selector como mediante drop. Se comprobó Opal Bloom en la ventana local. La carga de una nueva pista reinicia la secuencia.
+
+## Biblioteca con filtros y arte psicodélico
+
+Siete categorías, búsqueda por texto descriptivo y dos ilustraciones locales reactivas. Chrome comprobó la categoría de arte, ambas tarjetas y la búsqueda por hongos. La galería validó 56 imágenes distintas con dos señales cada una. Se mantienen las limitaciones de la primera versión.

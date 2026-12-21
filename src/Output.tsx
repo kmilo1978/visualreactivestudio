@@ -60,6 +60,7 @@ export default function Output({
     P(0);
     X("");
     try {
+      await engine.gallery.ready;
       const blob = await movie(
         { ...o, format },
         s.buffer!,
@@ -178,3 +179,4 @@ export default function Output({
     </section>
   );
 }
+
