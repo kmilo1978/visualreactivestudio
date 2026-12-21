@@ -642,6 +642,10 @@ function Studio() {
           <Music2 />
           Importar audio
         </button>
+        <button className="import" onClick={media} title="Subir una imagen o vídeo">
+          <ImagePlus />
+          Subir imagen
+        </button>
         {icon("Configuración", <Settings2 />, () => D("Configuración"))}
         {installPrompt && <button onClick={install} title="Instalar Visual Reactive Studio">Instalar app</button>}
         <button onClick={() => V(true)}>
@@ -887,6 +891,7 @@ function Studio() {
               {tab === "Capas" && (
                 <>
                   <h3>Composición · {p.layers.length}/8</h3>
+                  <button className="wide primary" onClick={media}><ImagePlus /> Subir imagen</button>
                   <div className="row">
                     <button
                       onClick={() =>
